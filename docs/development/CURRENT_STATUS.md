@@ -71,7 +71,7 @@ No real custom API domain/DNS/WAF/origin-bypass enforcement is currently claimed
 ## Supabase production baseline
 
 - Project: `lifemate`
-- Ref: `bwdvmniywyyijjauipnh`
+- The project reference is configured privately.
 - Region: `eu-west-1`
 - retention-v2 identity/privacy migrations are live.
 - previously measured PostgreSQL `max_connections`: approximately 60.

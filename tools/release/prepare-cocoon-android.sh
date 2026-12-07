@@ -3,7 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 app_dir="$repo_root/cocoonmate"
-production_project_ref="bwdvmniywyyijjauipnh"
+production_project_ref="${PRODUCTION_PROJECT_REF:-}"
 
 fail() {
   echo "::error::$*" >&2
@@ -29,6 +29,9 @@ verify_environment() {
   [[ "$supabase_host" = "$api_host" ]] || \
     fail "Supabase and LifeMate API origins must belong to the same environment."
 
+  if [[ "$release_environment" != "ci" && -z "$production_project_ref" ]]; then
+    fail "PRODUCTION_PROJECT_REF is required for hosted releases."
+  fi
   local production_host="${production_project_ref}.supabase.co"
   if [[ "$release_environment" = "production" ]]; then
     [[ "$supabase_host" = "$production_host" ]] || \

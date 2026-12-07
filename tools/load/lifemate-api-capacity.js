@@ -6,7 +6,7 @@ import {
   Trend,
 } from 'k6/metrics';
 
-const PRODUCTION_PROJECT_REF = 'bwdvmniywyyijjauipnh';
+const PRODUCTION_PROJECT_REF = (__ENV.PRODUCTION_PROJECT_REF || '').trim();
 const profile = (__ENV.LOAD_PROFILE || 'smoke').trim().toLowerCase();
 const targetMode = (__ENV.LIFEMATE_LOAD_TARGET || 'local').trim().toLowerCase();
 const baseUrl = (__ENV.BASE_URL || 'http://127.0.0.1:18080').replace(/\/+$/, '');
@@ -560,6 +560,9 @@ function validateTarget() {
   }
   if (!/^[a-z0-9]{12,40}$/i.test(targetProjectRef)) {
     throw new Error('TARGET_PROJECT_REF is required for staging load.');
+  }
+  if (!PRODUCTION_PROJECT_REF) {
+    throw new Error('PRODUCTION_PROJECT_REF is required for staging isolation.');
   }
   if (targetProjectRef === PRODUCTION_PROJECT_REF) {
     throw new Error('Production project ref is explicitly blocked from load tests.');

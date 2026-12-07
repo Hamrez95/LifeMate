@@ -90,9 +90,9 @@ jobs:
         if: inputs.prepare_cocoon_android
         shell: bash
         env:
-          SUPABASE_URL: https://bwdvmniywyyijjauipnh.supabase.co
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
-          LIFEMATE_API_BASE_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api
+          LIFEMATE_API_BASE_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-api', vars.SUPABASE_URL) || '' }}
         run: |
           set -euo pipefail
           test -n "$SUPABASE_PUBLISHABLE_KEY"

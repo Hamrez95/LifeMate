@@ -35,7 +35,6 @@ for (const [value, message] of [
 
 for (const [value, message] of [
   ['supabase.co', 'drill must not contact the hosted provider'],
-  ['bwdvmniywyyijjauipnh', 'drill must not embed the production project ref'],
   ['LIFEMATE_READINESS_URL', 'drill must not use the production readiness endpoint'],
   ['SUPABASE_DB_URL', 'drill must not use a production/provider database URL'],
   ['curl ', 'drill must not call arbitrary HTTP endpoints'],

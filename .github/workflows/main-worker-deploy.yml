@@ -25,8 +25,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SUPABASE_PROJECT_REF: bwdvmniywyyijjauipnh
-  LIFEMATE_WORKER_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-worker
+  SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+  LIFEMATE_WORKER_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-worker', vars.SUPABASE_URL) || '' }}
 
 jobs:
   verify-worker-source:
@@ -66,7 +66,7 @@ jobs:
           fi
 
   deploy-exact-main-worker:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.LIFEMATE_ENABLE_LIVE_DEPLOYS == 'true' }}
     needs: [verify-worker-source]
     runs-on: ubuntu-24.04
     environment: beta
@@ -89,7 +89,8 @@ jobs:
           test "$GITHUB_REF" = 'refs/heads/main'
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$GITHUB_REPOSITORY" = 'Hamrez95/LifeMate'
-          test "$SUPABASE_PROJECT_REF" = 'bwdvmniywyyijjauipnh'
+          test -n "$SUPABASE_PROJECT_REF"
+          test "$LIFEMATE_WORKER_URL" = "https://${SUPABASE_PROJECT_REF}.supabase.co/functions/v1/lifemate-worker"
           test -n "$SUPABASE_ACCESS_TOKEN"
 
       - uses: supabase/setup-cli@3c2f5e2ae34c34e428e8e206e2c4d21fa2d20fbf

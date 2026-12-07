@@ -2,7 +2,7 @@
 
 Project: `lifemate`  
 Region: `eu-west-1`  
-Project reference: `bwdvmniywyyijjauipnh`
+Project reference: set privately as `SUPABASE_PROJECT_REF`.
 
 ## Selected beta boundary
 

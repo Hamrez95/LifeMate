@@ -43,9 +43,10 @@ jobs:
     env:
       RELEASE_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.release_name || '0.1.0-ci.0' }}
       RELEASE_ENVIRONMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.release_environment || 'ci' }}
+      PRODUCTION_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
       SUPABASE_URL: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_URL || 'https://ci.example.test' }}
       LIFEMATE_API_BASE_URL: ${{ github.event_name == 'workflow_dispatch' && vars.LIFEMATE_API_BASE_URL || 'https://ci.example.test/functions/v1/lifemate-api' }}
-      SUPABASE_PUBLISHABLE_KEY: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_ci_only_not_a_secret' }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_PUBLISHABLE_KEY || 'synthetic_publishable_key' }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -77,12 +78,13 @@ jobs:
           bash -n tools/release/prepare-cocoon-android.sh
           shellcheck tools/release/prepare-cocoon-android.sh
 
+          PRODUCTION_PROJECT_REF=guardfixture00000000 \
           LIFEMATE_RELEASE_ENVIRONMENT=production \
-          SUPABASE_URL=https://bwdvmniywyyijjauipnh.supabase.co \
-          LIFEMATE_API_BASE_URL=https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api \
+          SUPABASE_URL=https://guardfixture00000000.supabase.co \
+          LIFEMATE_API_BASE_URL=https://guardfixture00000000.supabase.co/functions/v1/lifemate-api \
             bash tools/release/prepare-cocoon-android.sh verify-environment
 
-          if LIFEMATE_RELEASE_ENVIRONMENT=production \
+          if PRODUCTION_PROJECT_REF=guardfixture00000000 LIFEMATE_RELEASE_ENVIRONMENT=production \
             SUPABASE_URL=https://staging.example.test \
             LIFEMATE_API_BASE_URL=https://staging.example.test/functions/v1/lifemate-api \
               bash tools/release/prepare-cocoon-android.sh verify-environment; then
@@ -90,9 +92,9 @@ jobs:
             exit 1
           fi
 
-          if LIFEMATE_RELEASE_ENVIRONMENT=nonproduction \
-            SUPABASE_URL=https://bwdvmniywyyijjauipnh.supabase.co \
-            LIFEMATE_API_BASE_URL=https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api \
+          if PRODUCTION_PROJECT_REF=guardfixture00000000 LIFEMATE_RELEASE_ENVIRONMENT=nonproduction \
+            SUPABASE_URL=https://guardfixture00000000.supabase.co \
+            LIFEMATE_API_BASE_URL=https://guardfixture00000000.supabase.co/functions/v1/lifemate-api \
               bash tools/release/prepare-cocoon-android.sh verify-environment; then
             echo '::error::non-production candidate accepted production origin'
             exit 1

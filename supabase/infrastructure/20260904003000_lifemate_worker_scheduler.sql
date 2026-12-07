@@ -58,12 +58,19 @@ grant execute on function integration.verify_worker_scheduler_token(text)
 -- warning threshold. Reusing the same job name makes this infrastructure script
 -- idempotent: pg_cron replaces the existing definition rather than duplicating
 -- worker invocations.
-select cron.schedule(
+do $setup$
+declare
+  worker_url text := current_setting('lifemate.worker_url', true);
+begin
+  if worker_url is null or worker_url !~ '^https://[a-z0-9-]+[.]supabase[.]co/functions/v1/lifemate-worker$' then
+    raise exception 'Set lifemate.worker_url to the approved HTTPS worker URL before running this script';
+  end if;
+  perform cron.schedule(
   'lifemate-outbox-worker',
   '* * * * *',
-  $cron$
+  format($cron$
     select net.http_post(
-      url := 'https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-worker',
+      url := %L,
       headers := jsonb_build_object(
         'Content-Type', 'application/json',
         'x-lifemate-worker-token',
@@ -77,5 +84,7 @@ select cron.schedule(
       body := '{}'::jsonb,
       timeout_milliseconds := 20000
     ) as request_id;
-  $cron$
-);
+  $cron$, worker_url)
+  );
+end;
+$setup$;

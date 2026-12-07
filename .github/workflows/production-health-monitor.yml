@@ -19,11 +19,10 @@ permissions:
 
 jobs:
   lifemate-application-readiness:
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.exercise_alert }}
+    if: ${{ vars.LIFEMATE_READINESS_URL != '' && (github.event_name != 'workflow_dispatch' || !inputs.exercise_alert) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     env:
-      DEFAULT_READINESS_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-readiness
       CONFIGURED_READINESS_URL: ${{ vars.LIFEMATE_READINESS_URL }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -32,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          READINESS_URL="${CONFIGURED_READINESS_URL:-$DEFAULT_READINESS_URL}"
+          READINESS_URL="${CONFIGURED_READINESS_URL:?Configure LIFEMATE_READINESS_URL}"
           response_file="$RUNNER_TEMP/lifemate-readiness.json"
           status="$(curl \
             --silent \

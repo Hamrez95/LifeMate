@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SUPABASE_PROJECT_REF: bwdvmniywyyijjauipnh
+  SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
   SMS_MAX_FREQUENCY_SECONDS: '60'
 
 jobs:
@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           file='.github/workflows/phone-auth-sms-frequency.yml'
-          grep -Fq "SUPABASE_PROJECT_REF: bwdvmniywyyijjauipnh" "$file"
+          grep -Fq 'SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}' "$file"
           grep -Fq "SMS_MAX_FREQUENCY_SECONDS: '60'" "$file"
           grep -Fq '"sms_max_frequency":60' "$file"
           grep -Fq '/config/auth' "$file"

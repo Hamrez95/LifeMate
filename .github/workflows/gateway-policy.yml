@@ -68,7 +68,7 @@ jobs:
             echo 'Gateway policy/runbook contains a forbidden runtime credential pattern.' >&2
             exit 1
           fi
-          if grep -R -n 'bwdvmniywyyijjauipnh' config/lifemate-edge-gateway-policy.json docs/operations/edge-gateway.md; then
+          if grep -R -nE 'https://[a-z0-9]{20}\.supabase\.co' config/lifemate-edge-gateway-policy.json docs/operations/edge-gateway.md; then
             echo 'Vendor-neutral gateway policy/runbook must not hard-code the production Supabase origin.' >&2
             exit 1
           fi

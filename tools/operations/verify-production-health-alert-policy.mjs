@@ -45,14 +45,14 @@ function extractNamedStep(job, stepName) {
   return lines.slice(start, end).join('\n');
 }
 
-requireText(workflow, "    - cron: '*/15 * * * *'", '15-minute production health schedule must remain enabled');
+requireText(workflow, "    - cron: '5 */4 * * *'", 'configured four-hour production health schedule must remain enabled');
 requireText(workflow, '  issues: write', 'monitor must have narrowly scoped issue-write permission for owner alerts');
 requireText(workflow, '      exercise_alert:', 'provider-safe manual alert drill input is required');
 
 const readinessJob = extractJob(workflow, 'lifemate-application-readiness');
 requireText(
   readinessJob,
-  "    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.exercise_alert }}",
+  "    if: ${{ vars.LIFEMATE_READINESS_URL != '' && (github.event_name != 'workflow_dispatch' || !inputs.exercise_alert) }}",
   'synthetic drill must skip the production readiness job entirely',
 );
 
