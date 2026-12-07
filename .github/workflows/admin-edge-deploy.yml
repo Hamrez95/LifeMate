@@ -112,7 +112,7 @@ jobs:
           SQL
 
   deploy-exact-main:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.LIFEMATE_ENABLE_LIVE_DEPLOYS == 'true' }}
     needs: [verify-admin-source, verify-admin-schema]
     runs-on: ubuntu-24.04
     environment: beta

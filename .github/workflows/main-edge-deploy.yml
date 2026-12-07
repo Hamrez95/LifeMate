@@ -172,7 +172,7 @@ jobs:
         run: deno task test:integration
 
   deploy-exact-main:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.LIFEMATE_ENABLE_LIVE_DEPLOYS == 'true' }}
     needs: [verify-edge-source, postgres-role-journey]
     runs-on: ubuntu-24.04
     environment: beta

@@ -97,6 +97,7 @@ jobs:
           set -euo pipefail
           if LIFEMATE_LOAD_TARGET=staging \
             CONFIRM_STAGING_LOAD=LIFEMATE-STAGING-ONLY \
+            PRODUCTION_PROJECT_REF=protectedfixture0000 \
             TARGET_PROJECT_REF=abcdefghijkl \
             BASE_URL='https://abcdefghijkl.supabase.co/functions/v1/lifemate-api' \
             ACCESS_TOKEN='single-synthetic-token' \
@@ -112,6 +113,7 @@ jobs:
           sessions='[{"accessToken":"a","subject":"one"},{"accessToken":"b","subject":"two"}]'
           if LIFEMATE_LOAD_TARGET=staging \
             CONFIRM_STAGING_LOAD=LIFEMATE-STAGING-ONLY \
+            PRODUCTION_PROJECT_REF=protectedfixture0000 \
             TARGET_PROJECT_REF=abcdefghijkl \
             BASE_URL='https://abcdefghijkl.supabase.co/functions/v1/lifemate-api' \
             AUTH_SESSIONS_JSON="$sessions" \

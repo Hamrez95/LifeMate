@@ -49,7 +49,7 @@ const deployJob = extractJob(mainDeployWorkflow, 'deploy-exact-main');
 
 for (const [value, message] of [
   ['    environment: beta', 'production Edge deploy must be bound to the beta Environment'],
-  ["    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}", 'production Edge deploy must remain exact-main push only'],
+  ["    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.LIFEMATE_ENABLE_LIVE_DEPLOYS == 'true' }}", 'production Edge deploy must remain exact-main push only'],
 ]) {
   if (!deployJob.includes(value)) fail(message);
 }
