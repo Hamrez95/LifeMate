@@ -16,8 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SUPABASE_PROJECT_REF: bwdvmniywyyijjauipnh
-  KAVENEGAR_HOOK_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-kavenegar-sms-hook
+  SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+  KAVENEGAR_HOOK_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-kavenegar-sms-hook', vars.SUPABASE_URL) || '' }}
 
 jobs:
   verify-hook-source:

@@ -25,12 +25,12 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SUPABASE_PROJECT_REF: bwdvmniywyyijjauipnh
-  SUPABASE_URL: https://bwdvmniywyyijjauipnh.supabase.co
-  LIFEMATE_API_BASE_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api
-  LIFEMATE_TELEMETRY_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-telemetry
-  LIFEMATE_READINESS_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-readiness
-  SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_6YpBDD0gAPcenbYGukOeWg_fZXxUb27' }}
+  SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+  SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+  LIFEMATE_API_BASE_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-api', vars.SUPABASE_URL) || '' }}
+  LIFEMATE_TELEMETRY_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-telemetry', vars.SUPABASE_URL) || '' }}
+  LIFEMATE_READINESS_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-readiness', vars.SUPABASE_URL) || '' }}
+  SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
   ENABLE_GOOGLE_AUTH: 'false'
   ENABLE_PHONE_OTP: 'false'
   ENABLE_WOMEN_CALENDAR_PILOT: 'true'

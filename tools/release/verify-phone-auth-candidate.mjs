@@ -15,7 +15,7 @@ requireText(workflow, "test \"$GITHUB_REF\" = 'refs/heads/main'", 'exact-main so
 requireText(workflow, "test \"$CONFIRM_CANDIDATE\" = 'BUILD-PHONE-AUTH-CANDIDATE'", 'human dispatch confirmation');
 requireText(workflow, '--dart-define="ENABLE_PHONE_OTP=true"', 'phone OTP build flag');
 requireText(workflow, '--dart-define="ENABLE_GOOGLE_AUTH=false"', 'Google auth remains fail-closed');
-requireText(workflow, 'https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api', 'production API endpoint');
+requireText(workflow, '{0}/functions/v1/lifemate-api', 'production API endpoint');
 requireText(workflow, 'bash tools/release/prepare-android-signing.sh', 'founder signing preparation');
 requireText(workflow, 'bash tools/release/verify-android-signing.sh', 'release signature verification');
 requireText(workflow, 'wellmate/build/app/outputs/flutter-apk/app-release.apk', 'WellMate release APK');

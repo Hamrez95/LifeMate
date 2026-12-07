@@ -63,7 +63,7 @@ for (const [value, message] of [
   ["          test \"$GITHUB_REF\" = 'refs/heads/main'", 'deploy must require main ref'],
   ['          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', 'deploy must require exact checked-out SHA'],
   ["          test \"$GITHUB_REPOSITORY\" = 'Hamrez95/LifeMate'", 'deploy must bind to the canonical repository'],
-  ["          test \"$SUPABASE_PROJECT_REF\" = 'bwdvmniywyyijjauipnh'", 'deploy must bind to the production Supabase project'],
+  ["          test -n \"$SUPABASE_PROJECT_REF\"", 'deploy must bind to the production Supabase project'],
   ['          test -n "$SUPABASE_ACCESS_TOKEN"', 'deploy must require the Supabase management credential'],
   ['          test -n "$SUPABASE_PUBLISHABLE_KEY"', 'deploy must require the publishable key used by smoke checks'],
 ]) {

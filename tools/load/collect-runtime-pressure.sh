@@ -9,7 +9,7 @@ OUTPUT_FILE="${OUTPUT_FILE:-runtime-pressure.ndjson}"
 STATUS_FILE="${STATUS_FILE:-runtime-pressure-status.json}"
 TARGET="${LIFEMATE_OBSERVABILITY_TARGET:-local}"
 TARGET_PROJECT_REF="${TARGET_PROJECT_REF:-}"
-PRODUCTION_PROJECT_REF="bwdvmniywyyijjauipnh"
+PRODUCTION_PROJECT_REF="${PRODUCTION_PROJECT_REF:-}"
 
 if ! [[ "$INTERVAL_SECONDS" =~ ^[0-9]+$ ]] || (( INTERVAL_SECONDS < 1 || INTERVAL_SECONDS > 60 )); then
   echo "INTERVAL_SECONDS must be an integer between 1 and 60." >&2
@@ -28,6 +28,7 @@ case "$TARGET" in
     fi
     ;;
   staging)
+    : "${PRODUCTION_PROJECT_REF:?Set PRODUCTION_PROJECT_REF for staging isolation}"
     if [[ -z "$TARGET_PROJECT_REF" ]]; then
       echo "TARGET_PROJECT_REF is required for staging runtime sampling." >&2
       exit 2

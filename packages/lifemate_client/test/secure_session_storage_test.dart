@@ -13,9 +13,9 @@ void main() {
   test('derives the exact legacy Supabase persistence key', () {
     expect(
       LifeMateSecureSessionStorage.supabasePersistSessionKeyForUrl(
-        'https://bwdvmniywyyijjauipnh.supabase.co',
+        'https://fixtureprojectlocal0.supabase.co',
       ),
-      'sb-bwdvmniywyyijjauipnh-auth-token',
+      'sb-fixtureprojectlocal0-auth-token',
     );
   });
 

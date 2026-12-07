@@ -14,10 +14,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SUPABASE_PROJECT_REF: bwdvmniywyyijjauipnh
-  SUPABASE_URL: https://bwdvmniywyyijjauipnh.supabase.co
-  CANDIDATE_API_BASE_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api-candidate
-  SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_6YpBDD0gAPcenbYGukOeWg_fZXxUb27' }}
+  SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+  SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+  CANDIDATE_API_BASE_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-api-candidate', vars.SUPABASE_URL) || '' }}
+  SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
 
 jobs:
   validate:

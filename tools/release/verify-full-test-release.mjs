@@ -12,7 +12,7 @@ const requireText = (token, label) => {
 requireText('workflow_dispatch:', 'explicit manual dispatch');
 requireText("test \"$GITHUB_REF\" = 'refs/heads/main'", 'exact-main source guard');
 requireText("test \"$CONFIRM_RELEASE\" = 'BUILD-FULL-TEST-RELEASE'", 'human release confirmation');
-requireText('https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api', 'production API endpoint');
+requireText('{0}/functions/v1/lifemate-api', 'production API endpoint');
 requireText('--dart-define="ENABLE_PHONE_OTP=true"', 'Phone OTP enabled');
 requireText('--dart-define="ENABLE_WOMEN_CALENDAR_PILOT=true"', 'Women Health pilot enabled');
 requireText('--dart-define="ENABLE_GOOGLE_AUTH=false"', 'unverified Google auth remains fail-closed');

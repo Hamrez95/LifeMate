@@ -67,8 +67,9 @@ jobs:
 
           if LIFEMATE_LOAD_TARGET=staging \
             CONFIRM_STAGING_LOAD=LIFEMATE-STAGING-ONLY \
-            TARGET_PROJECT_REF=bwdvmniywyyijjauipnh \
-            BASE_URL='https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-api' \
+            PRODUCTION_PROJECT_REF=protectedfixture0000 \
+            TARGET_PROJECT_REF=protectedfixture0000 \
+            BASE_URL='https://protectedfixture0000.supabase.co/functions/v1/lifemate-api' \
             ACCESS_TOKEN='synthetic-token' \
             K6_NO_USAGE_REPORT=true \
             k6 run --vus 1 --iterations 1 tools/load/lifemate-api-capacity.js >/tmp/api-production-guard.log 2>&1; then
@@ -78,8 +79,9 @@ jobs:
           fi
           grep -q 'Production project ref is explicitly blocked' /tmp/api-production-guard.log
 
-          if DATABASE_URL='postgres://user:pass@db.bwdvmniywyyijjauipnh.supabase.co/postgres' \
-            TARGET_PROJECT_REF=bwdvmniywyyijjauipnh \
+          if DATABASE_URL='postgres://user:pass@db.protectedfixture0000.supabase.co/postgres' \
+            PRODUCTION_PROJECT_REF=protectedfixture0000 \
+            TARGET_PROJECT_REF=protectedfixture0000 \
             LIFEMATE_OBSERVABILITY_TARGET=staging \
             DURATION_SECONDS=5 \
             bash tools/load/collect-runtime-pressure.sh >/tmp/db-production-guard.log 2>&1; then

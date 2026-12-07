@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 80
     environment: capacity-staging
     env:
-      PRODUCTION_PROJECT_REF: bwdvmniywyyijjauipnh
+      PRODUCTION_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
       TARGET_PROJECT_REF: ${{ secrets.STAGING_SUPABASE_PROJECT_REF }}
       STAGING_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
       STAGING_PUBLISHABLE_KEY: ${{ secrets.STAGING_SUPABASE_PUBLISHABLE_KEY }}

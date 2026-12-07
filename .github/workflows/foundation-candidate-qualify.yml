@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  LIFEMATE_READINESS_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-readiness
+  LIFEMATE_READINESS_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-readiness', vars.SUPABASE_URL) || '' }}
 
 jobs:
   qualify-exact-main-candidate:

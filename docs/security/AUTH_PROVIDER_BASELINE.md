@@ -24,7 +24,7 @@ Source-side Auth hardening is complete through #221 and #238. In particular, #23
 
 ## Hosted production evidence required
 
-Before #215 can close, inspect the actual project `bwdvmniywyyijjauipnh` through the Supabase Dashboard or Management API and record only non-secret configuration evidence.
+Before #215 can close, inspect the actual project the configured project reference through the Supabase Dashboard or Management API and record only non-secret configuration evidence.
 
 Required evidence:
 
@@ -45,7 +45,7 @@ Supabase's official Management API exposes `GET /v1/projects/{ref}/config/auth` 
 
 This is deliberately limited to facts exposed by the connected Supabase tools and official Supabase documentation:
 
-- project `lifemate` (`bwdvmniywyyijjauipnh`) is `ACTIVE_HEALTHY` on PostgreSQL 17.6;
+- project `lifemate` is `ACTIVE_HEALTHY` on PostgreSQL 17.6;
 - the owning Supabase organization is on the `free` plan;
 - the current Security Advisor Auth finding is `auth_leaked_password_protection` / `Leaked Password Protection Disabled`;
 - official Supabase password-security documentation states leaked-password protection is available on **Pro Plan and above**, so this specific warning cannot be enabled on the current Free plan without a plan change;

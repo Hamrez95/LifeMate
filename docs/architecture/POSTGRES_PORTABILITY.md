@@ -1,5 +1,7 @@
 # LifeMate PostgreSQL portability contract
 
+
+For a new hosted Supabase project, follow the [fork database setup](../development/FORK_DATABASE_SETUP.md).
 Parent: Foundation #261 / #170.
 
 ## Decision
