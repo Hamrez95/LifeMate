@@ -384,6 +384,7 @@ jobs:
             > dist/manifest.json
 
       - name: Upload final exact-main Android bundle
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lifemate-main-final-${{ github.sha }}

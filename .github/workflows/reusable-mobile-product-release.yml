@@ -40,6 +40,7 @@ permissions:
 
 jobs:
   release:
+    if: ${{ github.event.repository.private == true }}
     runs-on: ubuntu-24.04
     environment: beta
     concurrency:

@@ -168,6 +168,7 @@ jobs:
           jq -e '.commit == env.GITHUB_SHA and .auth.phoneOtp == true and .environment == "production-phone-auth-candidate" and (.apps.wellmate.sha256|length) == 64 and (.apps.caremate.sha256|length) == 64' dist/manifest.json >/dev/null
 
       - name: Upload signed Phone Auth candidate
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: phone-auth-candidate-${{ github.sha }}

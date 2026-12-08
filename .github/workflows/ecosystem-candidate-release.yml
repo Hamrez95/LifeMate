@@ -152,6 +152,7 @@ jobs:
             '{commit:$commit,apiBase:$api,builtAtUtc:$builtAt,channel:"ecosystem-candidate",auth:{google:false,phoneOtp:false},womenCalendarPilot:true,apps:{wellmate:{sha256:$wellmateSha},caremate:{sha256:$caremateSha}},notes:["Candidate API is isolated from the active lifemate-api function","Phone OTP remains disabled in this APK until the Kavenegar hook secret/configuration gate is completed"]}' \
             > dist/manifest.json
       - name: Upload candidate test bundle
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lifemate-ecosystem-candidate-${{ github.run_number }}

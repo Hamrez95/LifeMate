@@ -321,6 +321,7 @@ jobs:
           cp "dist/$caremate_arm64" dist/caremate-arm64.apk
 
       - name: Upload small WellMate arm64 APK
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: wellmate-arm64-${{ github.sha }}
@@ -329,6 +330,7 @@ jobs:
           retention-days: 30
 
       - name: Upload small CareMate arm64 APK
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: caremate-arm64-${{ github.sha }}
@@ -337,6 +339,7 @@ jobs:
           retention-days: 30
 
       - name: Upload complete full-test release bundle
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: full-test-release-${{ github.sha }}
