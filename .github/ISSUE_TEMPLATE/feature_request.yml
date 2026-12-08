@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a scoped product or developer-experience improvement
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal or health data, credentials, private roadmap details or production screenshots. Do not frame suggestions as medical advice or clinical claims.
+  - type: textarea
+    id: problem
+    attributes:
+      label: User or maintainer problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Expected benefit, risks and privacy considerations
+    validations:
+      required: true
