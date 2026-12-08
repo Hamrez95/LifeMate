@@ -45,17 +45,18 @@ concurrency:
 
 jobs:
   build-candidate:
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.repository.private == true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       COCOON_ANDROID_KEYSTORE_BASE64: ${{ secrets.COCOON_ANDROID_KEYSTORE_BASE64 }}
-      COCOON_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.COCOON_ANDROID_KEYSTORE_PASSWORD }}
-      COCOON_ANDROID_KEY_ALIAS: ${{ secrets.COCOON_ANDROID_KEY_ALIAS }}
-      COCOON_ANDROID_KEY_PASSWORD: ${{ secrets.COCOON_ANDROID_KEY_PASSWORD }}
-      PRODUCTION_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
-      SUPABASE_URL: ${{ github.event_name == 'pull_request' && 'https://ci.example.test' || vars.SUPABASE_URL }}
-      SUPABASE_PUBLISHABLE_KEY: ${{ github.event_name == 'pull_request' && 'sb_publishable_ci-placeholder' || vars.SUPABASE_PUBLISHABLE_KEY }}
-      LIFEMATE_API_BASE_URL: ${{ github.event_name == 'pull_request' && 'https://ci.example.test/functions/v1/lifemate-api' || (vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-api', vars.SUPABASE_URL)) || '' }}
+      COCOON_ANDROID_KEYSTORE_PASSWORD: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && secrets.COCOON_ANDROID_KEYSTORE_PASSWORD || '' }}
+      COCOON_ANDROID_KEY_ALIAS: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && secrets.COCOON_ANDROID_KEY_ALIAS || '' }}
+      COCOON_ANDROID_KEY_PASSWORD: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && secrets.COCOON_ANDROID_KEY_PASSWORD || '' }}
+      PRODUCTION_PROJECT_REF: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && vars.SUPABASE_PROJECT_REF || '' }}
+      SUPABASE_URL: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && vars.SUPABASE_URL || 'https://ci.example.test' }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_ci-placeholder' }}
+      LIFEMATE_API_BASE_URL: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-api', vars.SUPABASE_URL) || 'https://ci.example.test/functions/v1/lifemate-api' }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -288,6 +289,7 @@ jobs:
           fi
 
       - name: Upload compact phone APK (arm64-v8a)
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.provenance.outputs.artifact_prefix }}-arm64-v8a
@@ -297,6 +299,7 @@ jobs:
           compression-level: 0
 
       - name: Upload legacy ARM APK (armeabi-v7a)
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.provenance.outputs.artifact_prefix }}-armeabi-v7a
@@ -306,6 +309,7 @@ jobs:
           compression-level: 0
 
       - name: Upload emulator APK (x86_64)
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.provenance.outputs.artifact_prefix }}-x86_64
