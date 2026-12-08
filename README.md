@@ -48,7 +48,7 @@ A complete one-command local deployment, device acceptance and public end-to-end
 
 ## Collaborate
 
-See [how to contribute](CONTRIBUTING.md) and [security reporting](SECURITY.md). Near-term priorities include validating isolated onboarding, reviewing consent and data boundaries with healthcare experts, and documenting testable slices for new contributors. Proposed product areas and investment conversations are exploratory.
+AI agents and new contributors should start with the [project handoff](AI_HANDOFF.md), then read [how to contribute](CONTRIBUTING.md), [engineering rules](AGENTS.md) and [security reporting](SECURITY.md). Near-term priorities include validating isolated onboarding, reviewing consent and data boundaries with healthcare experts, and documenting testable slices for new contributors. Proposed product areas and investment conversations are exploratory.
 
 [Project origin and credits](CONTRIBUTORS.md) · [Command Center](https://github.com/Hamrez95/lifemate-admin) · [Public website source](https://github.com/Hamrez95/lifemate-web)
 
