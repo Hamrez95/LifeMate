@@ -14,7 +14,7 @@ supabase link --project-ref YOUR_NEW_PROJECT_REF
 Obtain the database connection from your own dashboard and make it available to `psql` in your local shell. Keep the password in your local credential store. Use a direct connection or a session pooler and SSL. The following commands intentionally separate the legacy schema bootstrap from the Supabase migration ledger:
 
 ```bash
-psql "$LIFEMATE_FORK_DATABASE_URL" -X --set=ON_ERROR_STOP=1 \\
+psql "$LIFEMATE_FORK_DATABASE_URL" -X --set=ON_ERROR_STOP=1 \
   --file=supabase/bootstrap/legacy_lifemate_baseline.sql
 supabase db push --dry-run --remote
 supabase db push --remote
