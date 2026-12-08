@@ -33,3 +33,28 @@ load-summary.json
 .DS_Store
 Thumbs.db
 
+# Public source boundary: local credentials, provider state and app builds
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.*.sample
+!.env.template
+!.env.*.template
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+!.dev.vars.*.example
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.apk
+*.aab
+*.ipa
+**/lifemate.local.json
+**/supabase/.temp/
+**/supabase/.branches/
