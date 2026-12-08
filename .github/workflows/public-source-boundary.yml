@@ -1,0 +1,74 @@
+name: public-source-boundary
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  private-paths:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          show-progress: false
+
+      - name: Reject new private configuration or mobile build files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import PurePosixPath
+
+          def forbidden(path):
+              parts = PurePosixPath(path).parts
+              name = parts[-1].lower()
+              if name == '.env' or name.startswith('.env.'):
+                  return not name.endswith(('.example', '.sample', '.template'))
+              if name == '.dev.vars' or name.startswith('.dev.vars.'):
+                  return not name.endswith('.example')
+              if name in {'key.properties', 'lifemate.local.json'}:
+                  return True
+              if name.endswith(('.key', '.jks', '.keystore', '.p12', '.pfx', '.apk', '.aab', '.ipa')):
+                  return True
+              return any(a.lower() == 'supabase' and b.lower() in {'.temp', '.branches'}
+                         for a, b in zip(parts, parts[1:]))
+
+          # Synthetic regression examples; never print real paths or file contents.
+          for candidate in ('app/.env', '.env.production', 'x/.dev.vars.local',
+                            'android/key.properties', 'app/signing.p12',
+                            'supabase/.temp/project-ref', 'supabase/.branches/current',
+                            'releases/app.apk', 'app.AAB', 'tools/lifemate.local.json'):
+              assert forbidden(candidate)
+          for candidate in ('.env.example', 'app/.env.test.example',
+                            '.env.sample', '.dev.vars.example', 'supabase/config.toml',
+                            'supabase/migrations/20260101000000_init.sql', 'docs/README.md'):
+              assert not forbidden(candidate)
+
+          with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as event_file:
+              event = json.load(event_file)
+          if os.environ['GITHUB_EVENT_NAME'] == 'pull_request':
+              base = event['pull_request']['base']['sha']
+          else:
+              base = event['before']
+          if not base or set(base) == {'0'}:
+              command = ['git', 'ls-files', '-z']
+          else:
+              command = ['git', 'diff', '--name-only', '--diff-filter=ACMRT',
+                         '-z', base, 'HEAD', '--']
+          paths = subprocess.check_output(command).split(b'\0')
+          count = sum(forbidden(os.fsdecode(path)) for path in paths if path)
+          if count:
+              raise SystemExit(f'Public source boundary rejected {count} changed file(s). '
+                               'Review the commit locally; private filenames and contents are not logged.')
+          print('Public source path boundary passed.')
+          PY
