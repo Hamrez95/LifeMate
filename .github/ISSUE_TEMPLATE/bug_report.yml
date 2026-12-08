@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible issue in the LifeMate source or local development workflow
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Never include a real person's identity, health information, phone number, credentials, private URL, raw production log or screenshot of a real account. Use synthetic data only. Report vulnerabilities through SECURITY.md, not here.
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      description: App, package, API or workflow affected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide safe, isolated steps using synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and relevant command
+      description: Include tool versions and the command run. Remove tokens, user identifiers and private URLs.
+    validations:
+      required: false
