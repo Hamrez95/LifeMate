@@ -111,6 +111,7 @@ jobs:
           grep -Fq 'isCoreLibraryDesugaringEnabled = true' cocoonmate/android/app/build.gradle.kts
           grep -Fq 'coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")' cocoonmate/android/app/build.gradle.kts
       - uses: actions/upload-artifact@v4
+        if: ${{ github.event.repository.private == true }}
         with:
           name: cocoonmate-debug-apk
           path: cocoonmate/build/app/outputs/flutter-apk/app-debug.apk
