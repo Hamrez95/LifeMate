@@ -1,28 +1,80 @@
-name: cocoon-pregnancy-api-contract
+name: Cocoon pregnancy contracts
 
 on:
   workflow_dispatch:
   pull_request:
     paths:
+      - '.github/workflows/cocoon-application-boundary.yml'
+      - '.github/workflows/cocoon-pregnancy-api-contract.yml'
+      - '.github/workflows/cocoon-pregnancy-contracts.yml'
+      - 'docs/architecture/cocoonmate-application-enrollment-commerce.md'
+      - 'docs/architecture/cocoonmate-pregnancy-api-contract.md'
+      - 'packages/lifemate_client/lib/lifemate_client.dart'
+      - 'packages/lifemate_client/lib/src/cocoon_pregnancy.dart'
+      - 'packages/lifemate_client/lib/src/cocoon_pregnancy_api.dart'
+      - 'packages/lifemate_client/test/cocoon_pregnancy_contract_test.dart'
+      - 'supabase/functions/lifemate-api/cocoon_application.ts'
+      - 'supabase/functions/lifemate-api/cocoon_application_integration_test.ts'
+      - 'supabase/functions/lifemate-api/cocoon_application_test.ts'
+      - 'supabase/functions/lifemate-api/cocoon_routes.ts'
+      - 'supabase/functions/lifemate-api/pregnancy_authorization.ts'
+      - 'supabase/functions/lifemate-api/pregnancy_dating.ts'
       - 'supabase/functions/lifemate-api/pregnancy_routes.ts'
       - 'supabase/functions/lifemate-api/pregnancy_routes_test.ts'
       - 'supabase/functions/lifemate-api/pregnancy_store.ts'
-      - 'supabase/functions/lifemate-api/pregnancy_dating.ts'
-      - 'supabase/functions/lifemate-api/pregnancy_authorization.ts'
-      - 'supabase/functions/lifemate-api/cocoon_routes.ts'
       - 'supabase/functions/lifemate-api/subscription_routes.ts'
-      - 'packages/lifemate_client/lib/src/cocoon_pregnancy.dart'
-      - 'packages/lifemate_client/lib/src/cocoon_pregnancy_api.dart'
-      - 'packages/lifemate_client/lib/lifemate_client.dart'
-      - 'packages/lifemate_client/test/cocoon_pregnancy_contract_test.dart'
-      - 'docs/architecture/cocoonmate-pregnancy-api-contract.md'
-      - '.github/workflows/cocoon-pregnancy-api-contract.yml'
+      - 'supabase/migrations/20260904035039_cocoon_application_registration.sql'
 
 permissions:
   contents: read
 
 jobs:
-  server-contract:
+  application-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: supabase/functions/lifemate-api
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
+        with:
+          deno-version: v2.9.4
+      - name: Format Cocoon boundary sources
+        run: >-
+          deno fmt --check
+          cocoon_application.ts
+          cocoon_application_test.ts
+          cocoon_application_integration_test.ts
+          cocoon_routes.ts
+          subscription_routes.ts
+      - name: Type check Cocoon boundary sources
+        run: >-
+          deno check
+          cocoon_application.ts
+          cocoon_application_test.ts
+          cocoon_application_integration_test.ts
+          cocoon_routes.ts
+          subscription_routes.ts
+      - name: Unit Cocoon boundary tests
+        run: deno test --no-check cocoon_application_test.ts
+      - name: Boundary invariants
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq "insert into ecosystem.app_enrollments" cocoon_application.ts
+          grep -Fq "commerce.convert_period_to_cocoon" subscription_routes.ts
+          grep -Fq "commerceEligibility" cocoon_routes.ts
+          grep -Fq "pregnancy" cocoon_application_integration_test.ts
+          grep -Fq "entitlements" cocoon_application_integration_test.ts
+          ! grep -Fq "insert into pregnancy" cocoon_application.ts
+          ! grep -Fq "insert into commerce.entitlements" cocoon_application.ts
+
+
+  pregnancy-api:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     defaults:
@@ -58,6 +110,7 @@ jobs:
           grep -Fq 'createCocoonRouteHandler' subscription_routes.ts
           grep -Fq 'createPregnancyRouteHandler' cocoon_routes.ts
           ! grep -Fq 'currentWeek' pregnancy_routes.ts
+
 
   client-contract:
     runs-on: ubuntu-24.04
