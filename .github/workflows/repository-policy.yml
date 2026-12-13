@@ -1,0 +1,321 @@
+name: Repository policy checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/critical-workflow-alerts.yml'
+      - '.github/workflows/critical-workflow-failure-drill.yml'
+      - '.github/workflows/flutter.yml'
+      - '.github/workflows/foundation-candidate-qualify.yml'
+      - '.github/workflows/internal-beta-release.yml'
+      - '.github/workflows/main-edge-deploy.yml'
+      - '.github/workflows/main-final-android-release.yml'
+      - '.github/workflows/postgres-restore-drill.yml'
+      - '.github/workflows/production-health-monitor.yml'
+      - '.github/workflows/provider-safe-incident-drill.yml'
+      - '.github/workflows/repository-policy.yml'
+      - '.github/workflows/workstation-backup-policy.yml'
+      - 'caremate/android/app/build.gradle'
+      - 'caremate/lib/**'
+      - 'config/recovery/**'
+      - 'docs/operations/BACKUP_RESTORE_MONITORING.md'
+      - 'docs/operations/PROVIDER_RECOVERY_GATE.md'
+      - 'docs/operations/WORKSTATION_BACKUP.md'
+      - 'docs/operations/production-health-alerting.md'
+      - 'docs/operations/reliability-slos.md'
+      - 'docs/release/FOUNDATION_DEVICE_QA.md'
+      - 'docs/security/AUTH_PROVIDER_BASELINE.md'
+      - 'docs/security/IDENTITY_MEDICAL_LINKAGE_THREAT_MODEL.md'
+      - 'packages/lifemate_client/lib/**'
+      - 'packages/lifemate_client/lib/src/experience_auth.dart'
+      - 'packages/lifemate_client/lib/src/feature_flags.dart'
+      - 'packages/lifemate_ui/lib/**'
+      - 'supabase/bootstrap/**'
+      - 'supabase/config.toml'
+      - 'supabase/migrations/**'
+      - 'tools/localization/**'
+      - 'tools/operations/verify-critical-workflow-alerts.mjs'
+      - 'tools/operations/verify-production-health-alert-policy.mjs'
+      - 'tools/operations/verify-provider-recovery-contract.mjs'
+      - 'tools/operations/verify-provider-safe-incident-drill.mjs'
+      - 'tools/operations/verify-workstation-backup-contract.mjs'
+      - 'tools/recovery/**'
+      - 'tools/release/extract-android-apk-metadata.sh'
+      - 'tools/release/live-beta-smoke.sh'
+      - 'tools/release/prepare-android-signing.sh'
+      - 'tools/release/test-extract-android-apk-metadata.sh'
+      - 'tools/release/verify-android-signing.sh'
+      - 'tools/release/verify-device-qa-contract.mjs'
+      - 'tools/release/verify-foundation-candidate-policy.mjs'
+      - 'tools/release/verify-production-deploy-control-plane.mjs'
+      - 'tools/release/verify-stable-workflow-policy.mjs'
+      - 'tools/security/verify-auth-security-contract.mjs'
+      - 'wellmate/DEVICE_QA.md'
+      - 'wellmate/android/app/build.gradle'
+      - 'wellmate/android/app/src/main/**'
+      - 'wellmate/lib/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/critical-workflow-alerts.yml'
+      - '.github/workflows/critical-workflow-failure-drill.yml'
+      - '.github/workflows/flutter.yml'
+      - '.github/workflows/foundation-candidate-qualify.yml'
+      - '.github/workflows/internal-beta-release.yml'
+      - '.github/workflows/main-edge-deploy.yml'
+      - '.github/workflows/main-final-android-release.yml'
+      - '.github/workflows/postgres-restore-drill.yml'
+      - '.github/workflows/production-health-monitor.yml'
+      - '.github/workflows/provider-safe-incident-drill.yml'
+      - '.github/workflows/repository-policy.yml'
+      - '.github/workflows/workstation-backup-policy.yml'
+      - 'caremate/android/app/build.gradle'
+      - 'caremate/lib/**'
+      - 'config/recovery/**'
+      - 'docs/operations/BACKUP_RESTORE_MONITORING.md'
+      - 'docs/operations/PROVIDER_RECOVERY_GATE.md'
+      - 'docs/operations/WORKSTATION_BACKUP.md'
+      - 'docs/operations/production-health-alerting.md'
+      - 'docs/operations/reliability-slos.md'
+      - 'docs/release/FOUNDATION_DEVICE_QA.md'
+      - 'docs/security/AUTH_PROVIDER_BASELINE.md'
+      - 'docs/security/IDENTITY_MEDICAL_LINKAGE_THREAT_MODEL.md'
+      - 'packages/lifemate_client/lib/**'
+      - 'packages/lifemate_client/lib/src/experience_auth.dart'
+      - 'packages/lifemate_client/lib/src/feature_flags.dart'
+      - 'packages/lifemate_ui/lib/**'
+      - 'supabase/bootstrap/**'
+      - 'supabase/config.toml'
+      - 'supabase/migrations/**'
+      - 'tools/localization/**'
+      - 'tools/operations/verify-critical-workflow-alerts.mjs'
+      - 'tools/operations/verify-production-health-alert-policy.mjs'
+      - 'tools/operations/verify-provider-recovery-contract.mjs'
+      - 'tools/operations/verify-provider-safe-incident-drill.mjs'
+      - 'tools/operations/verify-workstation-backup-contract.mjs'
+      - 'tools/recovery/**'
+      - 'tools/release/extract-android-apk-metadata.sh'
+      - 'tools/release/live-beta-smoke.sh'
+      - 'tools/release/prepare-android-signing.sh'
+      - 'tools/release/test-extract-android-apk-metadata.sh'
+      - 'tools/release/verify-android-signing.sh'
+      - 'tools/release/verify-device-qa-contract.mjs'
+      - 'tools/release/verify-foundation-candidate-policy.mjs'
+      - 'tools/release/verify-production-deploy-control-plane.mjs'
+      - 'tools/release/verify-stable-workflow-policy.mjs'
+      - 'tools/security/verify-auth-security-contract.mjs'
+      - 'wellmate/DEVICE_QA.md'
+      - 'wellmate/android/app/build.gradle'
+      - 'wellmate/android/app/src/main/**'
+      - 'wellmate/lib/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-policy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-artifact-metadata-policy:
+    name: android-artifact-metadata-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          show-progress: false
+      - name: Verify APK metadata extractor and stable manifest wiring
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n tools/release/extract-android-apk-metadata.sh
+          bash -n tools/release/test-extract-android-apk-metadata.sh
+          bash tools/release/test-extract-android-apk-metadata.sh
+          grep -Fq 'extract-android-apk-metadata.sh' .github/workflows/main-final-android-release.yml
+          grep -Fq -- '--argjson wellmateAndroid "$wellmate_android"' .github/workflows/main-final-android-release.yml
+          grep -Fq -- '--argjson caremateAndroid "$caremate_android"' .github/workflows/main-final-android-release.yml
+          grep -Fq 'android:$wellmateAndroid' .github/workflows/main-final-android-release.yml
+          grep -Fq 'android:$caremateAndroid' .github/workflows/main-final-android-release.yml
+
+  auth-security-policy:
+    name: auth-security-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify Auth security source contract
+        run: node tools/security/verify-auth-security-contract.mjs
+
+  critical-workflow-alerts-policy:
+    name: critical-workflow-alerts-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify critical workflow owner alert policy
+        run: node tools/operations/verify-critical-workflow-alerts.mjs
+
+  device-qa-contract:
+    name: device-qa-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+      - name: Verify physical-device QA evidence contract
+        run: node tools/release/verify-device-qa-contract.mjs
+
+  foundation-candidate-policy:
+    name: foundation-candidate-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify exact-byte Foundation candidate qualification policy
+        run: node tools/release/verify-foundation-candidate-policy.mjs
+
+  localization-contract:
+    name: localization-contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Verify English localization contract
+        run: python3 tools/localization/verify_english_contract.py
+
+  production-health-alert-policy:
+    name: production-health-alert-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify production readiness alert policy
+        run: node tools/operations/verify-production-health-alert-policy.mjs
+
+  provider-recovery-policy:
+    name: provider-recovery-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify provider recovery evidence contract
+        run: node tools/operations/verify-provider-recovery-contract.mjs
+
+      - name: Verify workstation compensating recovery contract
+        run: node tools/operations/verify-workstation-backup-contract.mjs
+
+  provider-safe-incident-drill-policy:
+    name: provider-safe-incident-drill-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify manual isolated drill contract
+        run: node tools/operations/verify-provider-safe-incident-drill.mjs
+
+  release-control-plane-policy:
+    name: release-control-plane-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify production deployment control plane
+        run: node tools/release/verify-production-deploy-control-plane.mjs
+
+  release-signing-policy:
+    name: release-signing-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          show-progress: false
+      - name: Enforce fail-closed stable signing and deployment contract
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test ! -e wellmate/android/key.properties
+          test ! -e caremate/android/key.properties
+
+          for gradle in wellmate/android/app/build.gradle caremate/android/app/build.gradle; do
+            grep -Fq 'LIFEMATE_REQUIRE_RELEASE_SIGNING' "$gradle"
+            grep -Fq 'release signing is required but key.properties is missing' "$gradle"
+            grep -Fq 'release signing configuration is incomplete' "$gradle"
+            grep -Fq 'release keystore file is missing' "$gradle"
+          done
+
+          release_workflow=.github/workflows/main-final-android-release.yml
+          grep -Fq "LIFEMATE_REQUIRE_RELEASE_SIGNING: 'true'" "$release_workflow"
+          grep -Fq 'bash tools/release/prepare-android-signing.sh' "$release_workflow"
+          grep -Fq 'bash tools/release/verify-android-signing.sh' "$release_workflow"
+
+          # A failed deployment on commit N must never allow commit N+1 to build
+          # against stale production merely because the last commit did not edit
+          # Edge source. Every final build deploys and proves its exact main SHA.
+          grep -Fq 'Require exact-main deployment credentials' "$release_workflow"
+          grep -Fq 'SUPABASE_ACCESS_TOKEN is required for every exact-main release deployment.' "$release_workflow"
+          grep -Fq 'Deploy exact main Edge source' "$release_workflow"
+          grep -Fq 'LIFEMATE_RELEASE_VERSION=%s' "$release_workflow"
+          grep -Fq '.version == $version' "$release_workflow"
+          if grep -Fq 'steps.edge-change.outputs.edge_changed' "$release_workflow"; then
+            echo '::error::Final release must not infer deployment success from a one-commit source diff.'
+            exit 1
+          fi
+
+          for name in \
+            WELLMATE_KEYSTORE_BASE64 WELLMATE_STORE_PASSWORD WELLMATE_KEY_PASSWORD WELLMATE_KEY_ALIAS \
+            CAREMATE_KEYSTORE_BASE64 CAREMATE_STORE_PASSWORD CAREMATE_KEY_PASSWORD CAREMATE_KEY_ALIAS; do
+            grep -Fq "$name" tools/release/prepare-android-signing.sh
+          done
+
+          if git ls-files | grep -Eq '(^|/)(key\.properties|.*\.jks|.*\.keystore)$'; then
+            echo '::error::Android signing material must not be committed to the repository.'
+            exit 1
+          fi
+
+  stable-release-environment-policy:
+    name: stable-release-environment-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          show-progress: false
+          persist-credentials: false
+
+      - name: Verify stable release Environment and fail-closed source gates
+        run: node tools/release/verify-stable-workflow-policy.mjs

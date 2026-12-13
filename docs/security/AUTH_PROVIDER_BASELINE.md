@@ -18,7 +18,7 @@ The repository must preserve these fail-closed properties:
 - duplicate-signup, invalid sign-in and password-recovery responses do not expose account existence or raw provider errors;
 - no Auth provider secret is committed to source.
 
-`tools/security/verify-auth-security-contract.mjs` and `auth-security-policy.yml` lock this repository contract.
+`tools/security/verify-auth-security-contract.mjs` and `repository-policy.yml` lock this repository contract.
 
 Source-side Auth hardening is complete through #221 and #238. In particular, #238 removed the prior explicit `user already registered` account-existence response: duplicate-signup and non-session signup now converge on the same existence-neutral confirmation. Hosted provider evidence remains a separate release gate.
 
