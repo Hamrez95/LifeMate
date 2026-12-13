@@ -38,12 +38,13 @@ concurrency:
 
 jobs:
   validate-and-build:
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.repository.private == true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
       RELEASE_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.release_name || '0.1.0-ci.0' }}
       RELEASE_ENVIRONMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.release_environment || 'ci' }}
-      PRODUCTION_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      PRODUCTION_PROJECT_REF: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && vars.SUPABASE_PROJECT_REF || 'guardfixture00000000' }}
       SUPABASE_URL: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_URL || 'https://ci.example.test' }}
       LIFEMATE_API_BASE_URL: ${{ github.event_name == 'workflow_dispatch' && vars.LIFEMATE_API_BASE_URL || 'https://ci.example.test/functions/v1/lifemate-api' }}
       SUPABASE_PUBLISHABLE_KEY: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_PUBLISHABLE_KEY || 'synthetic_publishable_key' }}
@@ -207,6 +208,7 @@ jobs:
           fi
 
       - name: Upload compact phone APK (arm64-v8a)
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cocoonmate-${{ env.RELEASE_NAME }}-${{ github.sha }}-${{ env.RELEASE_ENVIRONMENT }}-arm64-v8a
@@ -216,6 +218,7 @@ jobs:
           compression-level: 0
 
       - name: Upload legacy ARM APK (armeabi-v7a)
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cocoonmate-${{ env.RELEASE_NAME }}-${{ github.sha }}-${{ env.RELEASE_ENVIRONMENT }}-armeabi-v7a
@@ -225,6 +228,7 @@ jobs:
           compression-level: 0
 
       - name: Upload emulator APK (x86_64)
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cocoonmate-${{ env.RELEASE_NAME }}-${{ github.sha }}-${{ env.RELEASE_ENVIRONMENT }}-x86_64
