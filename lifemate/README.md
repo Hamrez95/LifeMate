@@ -2,6 +2,14 @@
 
 The shell is a Flutter integration workspace for the LifeMate ecosystem. It brings Today, Circle, Profile and product entry points into one navigation surface. A route or placeholder in the shell does not mean the underlying feature is complete or available to users.
 
+## A look at the interface
+
+<img src="assets/design_references/living-camp-night-with-logo.jpg" alt="An illuminated village at night with a LifeMate emblem above its central lodge" width="300">
+
+*Living Camp design reference. This concept explores the shell’s visual style; the source paths below describe the current navigation.* [Back to the visual tour](../docs/design/visual-tour.md).
+
+## Find the code
+
 | Path | Owns |
 | --- | --- |
 | [`lib/app/`](lib/app/), [`lib/shell/`](lib/shell/), [`lib/navigation/`](lib/navigation/) | App composition, shell and routing |

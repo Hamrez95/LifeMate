@@ -2,6 +2,14 @@
 
 This Flutter app hosts the reusable [CocoonMate module](../packages/cocoonmate_module/) on its own. It uses the shared LifeMate client and does not own another account, patient profile or database. The source covers parts of pregnancy tracking; it does not establish a released, clinically validated product or complete postpartum and infant care.
 
+## A look at the interface
+
+<img src="../packages/cocoonmate_module/test/goldens/cocoon_week_detail_en_390x844.png" alt="English pregnancy week detail on a synthetic test device" width="300">
+
+*CocoonMate Flutter test screen. This screenshot comes from the module’s [golden tests](../packages/cocoonmate_module/test/goldens/).* [Back to the visual tour](../docs/design/visual-tour.md).
+
+## Find the code
+
 | Look here | For |
 | --- | --- |
 | [`lib/app/`](lib/app/) | Standalone app shell and integration |

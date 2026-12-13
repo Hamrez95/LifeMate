@@ -2,11 +2,13 @@
 
 **Care coordination for families, with sharing the person can control.**
 
-A person managing a treatment plan and a relative helping from afar need different views of the same situation. The person needs a schedule and a way to record what happened. The relative needs only enough information to help. LifeMate explores how to give them both, without turning caregiver access into a copy of the person's health record.
+If you’ve ever tried to help a parent keep track of their medication from another city, you know why one shared dashboard isn’t enough. They need a plan and a place to record what happened. You need enough context to help, without seeing their whole health record.
 
-[معرفی فارسی](docs/README.fa.md) · [Project guide](docs/README.md) · [Start contributing](https://github.com/Hamrez95/LifeMate/issues/1260) · [Agent handoff](AI_HANDOFF.md)
+[معرفی فارسی](docs/README.fa.md) · [🎨 Visual tour](docs/design/visual-tour.md) · [🛠 Project guide](docs/README.md) · [🤝 Start contributing](https://github.com/Hamrez95/LifeMate/issues/1260)
 
-![LifeMate project map: mobile and healthcare APIs in Core, staff web client in Command Center, and a separate bilingual public website](docs/design/lifemate-project-map.svg)
+[![LifeMate visual tour: WellMate medication planning and CareMate sharing mockups, beside Persian and English CocoonMate test screens](docs/design/showcase/lifemate-cover.webp)](docs/design/visual-tour.md)
+
+*From left: WellMate and CareMate product mockups and CocoonMate Flutter test screens. Select the image to see the source for each.*
 
 **Project status:** development is paused and the source is available for technical review and contributions. This is not a public healthcare service. There is no shared maintainer backend, public staff login, supported app download, or claim of clinical validation.
 
@@ -16,7 +18,7 @@ A person managing a treatment plan and a relative helping from afar need differe
 - **Useful when connectivity is unreliable.** The shared mobile libraries separate bounded offline data, reminders and queued writes from the canonical server state. Read the [offline design](docs/architecture/offline-first-local-health-store.md) and [mutation outbox](docs/architecture/offline-first-mutation-outbox.md) before extending it.
 - **Care and operations are separate.** A healthcare API serves the mobile apps. The staff frontend uses a separate Admin API with its own roles and checks. The public website uses neither API.
 
-If this way of helping families resonates with you, **Star LifeMate on GitHub** to save it for later and show your support. No contribution is expected.
+⭐ If this is a project you’d like to come back to, **Star** it at the top of the repository. It saves LifeMate to your GitHub stars and helps more people find it.
 
 ## What you can explore today
 
@@ -30,6 +32,8 @@ If this way of helping families resonates with you, **Star LifeMate on GitHub** 
 | [Command Center](https://github.com/Hamrez95/lifemate-admin) | Staff routes for users, commerce and operations over the Admin API | Partial implementation; no public staff access |
 
 ## Pick a repository
+
+![Project map: Core contains the mobile apps and APIs; Command Center is the staff web client; the bilingual website stands alone](docs/design/lifemate-project-map.svg)
 
 | Repository | What you will find | First step |
 | --- | --- | --- |
