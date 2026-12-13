@@ -4,6 +4,16 @@ LifeMate explores how individuals can keep track of their care and how families 
 
 **LifeMate is paused, not forgotten.** The project started in summer 2025. The public Git history available here begins in February 2026. A broader product scope, limited time and resources, and the absence of a dedicated team paused development. The work is available for technical review and conversations about responsible collaboration. It has no verified production readiness or clinical outcome claims.
 
+## Start here
+
+| If you want to… | Start with |
+| --- | --- |
+| Work on the mobile apps, APIs, or database | This repository: [contributor and agent handoff](AI_HANDOFF.md) and [isolated database setup](docs/development/FORK_DATABASE_SETUP.md) |
+| Work on the staff interface | [Command Center](https://github.com/Hamrez95/lifemate-admin), with a synthetic browser test that requires no Supabase or SMS account |
+| Work on the public website | [Website source](https://github.com/Hamrez95/lifemate-web), which builds locally without backend services |
+
+There is no shared maintainer backend or hosted sign-in for contributors. Run focused local checks for your change; an app release or deployment is not part of contributing. For work that needs real authentication or SMS, configure your own isolated development services and use synthetic accounts.
+
 ## What is in this repository
 
 | Module | Status | What to explore |
