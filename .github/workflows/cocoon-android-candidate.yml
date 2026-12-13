@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      COCOON_ANDROID_KEYSTORE_BASE64: ${{ secrets.COCOON_ANDROID_KEYSTORE_BASE64 }}
+      COCOON_ANDROID_KEYSTORE_BASE64: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && secrets.COCOON_ANDROID_KEYSTORE_BASE64 || '' }}
       COCOON_ANDROID_KEYSTORE_PASSWORD: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && secrets.COCOON_ANDROID_KEYSTORE_PASSWORD || '' }}
       COCOON_ANDROID_KEY_ALIAS: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && secrets.COCOON_ANDROID_KEY_ALIAS || '' }}
       COCOON_ANDROID_KEY_PASSWORD: ${{ github.event.repository.private == true && github.event_name == 'workflow_dispatch' && secrets.COCOON_ANDROID_KEY_PASSWORD || '' }}
