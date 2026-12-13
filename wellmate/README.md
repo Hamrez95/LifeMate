@@ -2,6 +2,14 @@
 
 WellMate is LifeMate's Flutter app for the person managing their own care. The source covers treatment plans, medication schedules, reminders, adherence, a calendar, basic observations, and parts of Women Health. It also contains ways to review a caregiver relationship and the access it is allowed. A source feature is not a public release or a substitute for clinical advice.
 
+## A look at the interface
+
+<img src="https://raw.githubusercontent.com/Hamrez95/lifemate-web/main/assets/media/wellmate-health.jpg" alt="WellMate product concept with a treatment plan, a calendar and a mint companion" width="300">
+
+*WellMate design mockup. See the software paths below for what exists in Flutter.* [Back to the visual tour](../docs/design/visual-tour.md).
+
+## Find the code
+
 | Look here | For |
 | --- | --- |
 | [`lib/screens/`](lib/screens/) | Home, treatment, calendar, profile and Women Health screens |

@@ -2,6 +2,14 @@
 
 CareMate is LifeMate's Flutter app for a person helping someone else. The source covers caregiver invitations, relationships, recipient-scoped summaries, reminders and care calendar views. Caregiver status is not permission to see an entire health record: the verified relationship and the current consent scope govern which views can be shown.
 
+## A look at the interface
+
+<img src="https://raw.githubusercontent.com/Hamrez95/lifemate-web/main/assets/media/caremate-family.jpg" alt="CareMate concept with shared care and schedule screens next to its companion holding a heart" width="300">
+
+*CareMate design mockup. See the software paths below for what exists in Flutter.* [Back to the visual tour](../docs/design/visual-tour.md).
+
+## Find the code
+
 | Look here | For |
 | --- | --- |
 | [`lib/screens/`](lib/screens/) | Caregiver experience, pairing, calendar, and companion views |

@@ -2,6 +2,10 @@
 
 Use this index to find the current entry point. Many product, release and operations notes preserve the reasoning and evidence from a particular iteration. They are useful history, not proof of current deployment, completed gates or supported features.
 
+[🎨 Visual tour](design/visual-tour.md) · [🧭 Project overview](../README.md) · [🤝 First contribution](../CONTRIBUTING.md)
+
+[![LifeMate project map showing mobile and APIs, Command Center, and the standalone website](design/lifemate-project-map.svg)](../README.md#pick-a-repository)
+
 ## Start here
 
 | Task | Read next |
