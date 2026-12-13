@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or privacy concern privately
+    url: https://github.com/Hamrez95/LifeMate/security/advisories/new
+    about: Do not post credentials, identities, or vulnerability details in a public issue. Name the affected repository in the private report.
+  - name: Discuss contributing to LifeMate
+    url: https://github.com/Hamrez95/LifeMate/issues/1260
+    about: Introduce your proposal or ask where to contribute before opening a cross-repository task.
