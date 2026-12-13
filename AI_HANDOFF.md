@@ -45,6 +45,8 @@ This file is the entry point for coding agents and new contributors. Treat the c
 
 ## Safe local work
 
+A working production deployment is not a prerequisite for contributing. Start with the narrowest offline or synthetic check. For end-to-end sign-in, provision your own isolated development project and test accounts; keep real SMS off unless provider delivery is the subject of the test. Do not bypass sign-in, MFA, or authorization to make a local demo work. Release jobs are not contributor smoke tests and should not be run to verify a fork.
+
 Use synthetic records and disposable services. Do not connect agent tools to production databases or accounts. Keep `.env` files, URLs containing credentials, tokens, private keys, OTPs, real identity details, health records and production screenshots out of prompts, logs, tests, commits and PR artifacts.
 
 Follow the pinned tool versions and commands in the relevant GitHub Actions workflow. Typical checks are documented in [`AGENTS.md`](AGENTS.md). Database migrations must be validated against a fresh disposable PostgreSQL instance. Do not deploy or run production migrations as part of local verification.
@@ -53,7 +55,7 @@ For files that define contracts, authorization or migrations, add or update focu
 
 ## Collaboration workflow
 
-For external work, direct contributors to the [public collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260) and have them fork the relevant public repository. Work from an up-to-date `main` on a focused branch in the fork, using the [independent setup guide](docs/development/FORK_DATABASE_SETUP.md) if needed. Open the PR against upstream; a fork is not a request for access to the maintainer’s infrastructure. Confirm the issue and dependencies, keep the patch scoped, and open a PR with a plain-language purpose, risk notes and validation evidence. Do not force-push shared history. Do not merge while required CI or review feedback is unresolved. Do not close an issue until its acceptance criteria are met.
+For external work, direct contributors to the [public collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260) and have them fork the relevant public repository. Work from an up-to-date `main` on a focused branch in the fork, using the [independent setup guide](docs/development/FORK_DATABASE_SETUP.md) if needed. Open the PR against upstream; a fork is not a request for access to the maintainer’s infrastructure. Confirm the issue and dependencies, keep the patch scoped, and open a PR with a plain-language purpose, risk notes and validation evidence. Do not force-push shared history. Do not merge while required CI or review feedback is unresolved. Close completed issues as completed only after verifying the acceptance criteria. Close duplicates or deferred work separately; leave the active contributor backlog focused. Treat old branches and closed PRs as reference, not as the starting point for new work.
 
 For sensitive findings, follow [`SECURITY.md`](SECURITY.md) and do not create a public issue with exploit details. License and reuse permissions are not granted by the presence of source code. Ask the maintainer about reuse, redistribution, commercial use and brand assets.
 
