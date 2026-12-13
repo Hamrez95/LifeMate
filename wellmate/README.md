@@ -1,16 +1,22 @@
-# wellmate
+# WellMate
 
-A new Flutter project.
+WellMate is LifeMate's Flutter app for the person managing their own care. The source covers treatment plans, medication schedules, reminders, adherence, a calendar, basic observations, and parts of Women Health. It also contains ways to review a caregiver relationship and the access it is allowed. A source feature is not a public release or a substitute for clinical advice.
 
-## Getting Started
+| Look here | For |
+| --- | --- |
+| [`lib/screens/`](lib/screens/) | Home, treatment, calendar, profile and Women Health screens |
+| [`lib/providers/`](lib/providers/) and [`lib/services/`](lib/services/) | State and device/application services |
+| [`test/`](test/) | Focused widget, localization, treatment and calendar regressions |
+| [Shared client](../packages/lifemate_client/) and [offline foundation](../packages/lifemate_core/) | Typed Healthcare API and bounded local state |
 
-This project is a starting point for a Flutter application.
+From this directory, with Flutter **3.44.0** as in [mobile CI](../.github/workflows/flutter.yml):
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter analyze
+flutter test
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Source review and local tests use no real patient record. Interactive sign-in needs your own [isolated backend](../docs/development/FORK_DATABASE_SETUP.md); keep SMS off by default. Write through the Healthcare API rather than adding direct mobile reads or writes against health tables. For a change to caregiver sharing or offline writes, review the [consent model](../docs/privacy/consent-model.md) and [outbox design](../docs/architecture/offline-first-mutation-outbox.md).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+[Project overview](../README.md) · [Contributing](../CONTRIBUTING.md)

@@ -1,5 +1,7 @@
 # Release Flow
 
+> **Maintainer and workstation reference.** Contribution verification does not require a signed Android build, a store release, or access to the maintainer’s accounts. Start with the [local source checks](development/STACK.md).
+
 `tools/lifemate.ps1` is the Windows PowerShell 7 console for the three independent Flutter Android hosts currently in this repository: WellMate, CareMate, and CocoonMate. Its readable app inventory is [`tools/lifemate.apps.json`](../tools/lifemate.apps.json).
 
 ## Everyday commands
