@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title description">
+  <title id="title">LifeMate project map</title>
+  <desc id="description">LifeMate Core contains the mobile apps and separate healthcare and staff APIs. Command Center is the staff web client. The bilingual website is a separate static site with no backend. Source for review and contributions, not a released healthcare service.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#132437"/>
+      <stop offset="1" stop-color="#203d57"/>
+    </linearGradient>
+    <linearGradient id="accent" x2="1" y2="0">
+      <stop stop-color="#73dcbc"/>
+      <stop offset="1" stop-color="#9dbcf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="998" height="418" rx="28" fill="url(#background)" stroke="#31506d" stroke-width="2"/>
+  <g fill="none" stroke="#90d5db" opacity=".18">
+    <circle cx="884" cy="93" r="44"/><circle cx="884" cy="93" r="67"/><circle cx="884" cy="93" r="88"/>
+    <path d="M804 88h38l12-17 15 44 14-31h34"/>
+  </g>
+  <rect x="48" y="34" width="56" height="4" rx="2" fill="url(#accent)"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="48" y="68" fill="#9be8d2" font-size="15" font-weight="700" letter-spacing="2">LIFEMATE / PROJECT MAP</text>
+    <text x="48" y="116" fill="#f6f8fb" font-size="39" font-weight="700">Care across two perspectives</text>
+    <text x="48" y="153" fill="#d2dfec" font-size="20">A person managing care. A family member helping with permission.</text>
+    <g>
+      <rect x="48" y="190" width="288" height="152" rx="17" fill="#192e43" stroke="#40617b"/>
+      <rect x="356" y="190" width="288" height="152" rx="17" fill="#192e43" stroke="#40617b"/>
+      <rect x="664" y="190" width="288" height="152" rx="17" fill="#192e43" stroke="#40617b"/>
+      <text x="68" y="222" fill="#9be8d2" font-size="14" font-weight="700" letter-spacing="1.5">01 / CORE</text>
+      <text x="376" y="222" fill="#bed1ff" font-size="14" font-weight="700" letter-spacing="1.5">02 / ADMIN</text>
+      <text x="684" y="222" fill="#ffb5c6" font-size="14" font-weight="700" letter-spacing="1.5">03 / WEBSITE</text>
+      <text x="68" y="262" fill="#f6f8fb" font-size="23" font-weight="700">Apps &amp; APIs</text>
+      <text x="376" y="262" fill="#f6f8fb" font-size="23" font-weight="700">Command Center</text>
+      <text x="684" y="262" fill="#f6f8fb" font-size="23" font-weight="700">Project website</text>
+      <text x="68" y="291" fill="#d2dfec" font-size="16">Mobile apps and shared code</text>
+      <text x="68" y="315" fill="#d2dfec" font-size="16">Edge APIs and schema</text>
+      <text x="376" y="291" fill="#d2dfec" font-size="16">Staff web interface over</text>
+      <text x="376" y="315" fill="#d2dfec" font-size="16">a separate Admin API</text>
+      <text x="684" y="291" fill="#d2dfec" font-size="16">Persian and English pages</text>
+      <text x="684" y="315" fill="#d2dfec" font-size="16">Static, no backend connection</text>
+    </g>
+    <path d="M48 370h904" stroke="#46627b"/>
+    <text x="48" y="397" fill="#d2dfec" font-size="15">Source for review and contributions. Not a public healthcare service.</text>
+  </g>
+</svg>

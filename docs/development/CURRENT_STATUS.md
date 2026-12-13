@@ -1,4 +1,6 @@
-# Current development status
+# August 2026 development snapshot
+
+> **Historical snapshot (August 2026).** References to beta and deployment describe that period. For the contributor-facing status and setup, use the [project overview](../../README.md) and [documentation index](../README.md).
 
 Last updated: 2026-08-15
 

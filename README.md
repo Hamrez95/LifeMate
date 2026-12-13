@@ -1,67 +1,56 @@
 # LifeMate
 
-LifeMate explores how individuals can keep track of their care and how families can help with explicit, revocable permission. Medication, treatment plans and appointments often live in separate tools. Sharing them with someone who helps can expose more information than the person intended.
+**Care coordination for families, with sharing the person can control.**
 
-**LifeMate is paused, not forgotten.** The project started in summer 2025. The public Git history available here begins in February 2026. A broader product scope, limited time and resources, and the absence of a dedicated team paused development. The work is available for technical review and conversations about responsible collaboration. It has no verified production readiness or clinical outcome claims.
+A person managing a treatment plan and a relative helping from afar need different views of the same situation. The person needs a schedule and a way to record what happened. The relative needs only enough information to help. LifeMate explores how to give them both, without turning caregiver access into a copy of the person's health record.
 
-## Start here
+[معرفی فارسی](docs/README.fa.md) · [Project guide](docs/README.md) · [Contribute](CONTRIBUTING.md) · [Agent handoff](AI_HANDOFF.md)
 
-| If you want to… | Start with |
-| --- | --- |
-| Work on the mobile apps, APIs, or database | This repository: [contributor and agent handoff](AI_HANDOFF.md) and [isolated database setup](docs/development/FORK_DATABASE_SETUP.md) |
-| Work on the staff interface | [Command Center](https://github.com/Hamrez95/lifemate-admin), with a synthetic browser test that requires no Supabase or SMS account |
-| Work on the public website | [Website source](https://github.com/Hamrez95/lifemate-web), which builds locally without backend services |
+![LifeMate project map: mobile and healthcare APIs in Core, staff web client in Command Center, and a separate bilingual public website](docs/design/lifemate-project-map.svg)
 
-There is no shared maintainer backend or hosted sign-in for contributors. Run focused local checks for your change; an app release or deployment is not part of contributing. For work that needs real authentication or SMS, configure your own isolated development services and use synthetic accounts.
+**Project status:** development is paused and the source is available for technical review and contributions. This is not a public healthcare service. There is no shared maintainer backend, public staff login, supported app download, or claim of clinical validation.
 
-## What is in this repository
+## What makes the project worth exploring
 
-| Module | Status | What to explore |
+- **Care across two perspectives.** WellMate is the person's workspace. CareMate is for the person helping, with explicitly granted access. The source models invitation, consent and revocation as separate actions, not just screens.
+- **Useful when connectivity is unreliable.** The shared mobile libraries separate bounded offline data, reminders and queued writes from the canonical server state. Read the [offline design](docs/architecture/offline-first-local-health-store.md) and [mutation outbox](docs/architecture/offline-first-mutation-outbox.md) before extending it.
+- **Care and operations are separate.** A healthcare API serves the mobile apps. The staff frontend uses a separate Admin API with its own roles and checks. The public website uses neither API.
+
+## What you can explore today
+
+| Area | What is in the source | Status |
 | --- | --- | --- |
-| WellMate | Implemented in source | Flutter app with medication, treatment and calendar screens, backed by healthcare API routes and local reminder logic. Public end-to-end operation is unverified. |
-| CareMate | Implemented in source | Flutter caregiver app, invitation and relationship flows, and authorization scoped to approved access. End-to-end operation is unverified. |
-| Women Health | Partially implemented | WellMate cycle tracking and selected CareMate companion views. The API separates private observations from deliberately shared summaries. |
-| CocoonMate | Partially implemented | Flutter module and pregnancy calendar, capture, measurement and authorization contracts. Postpartum and infant care remain part of the vision. |
-| FitMate | Planned | The shell registers a placeholder. The coaching product is still a concept. |
-| Command Center | Partially implemented | Separate Next.js staff client plus Admin API, capability checks and management read models. Production access and rollout remain unverified. |
+| [WellMate](wellmate/) | Treatment plans, medication schedules, calendar, reminders and adherence flows | Implemented in source; public end-to-end operation is unverified |
+| [CareMate](caremate/) | Caregiver invitations, consent, relationship views and scoped access | Implemented in source; public end-to-end operation is unverified |
+| [Women Health](docs/features/WOMEN_CALENDAR_MVP.md) | Cycle tracking in WellMate and selected, deliberately shared CareMate views | Partial implementation |
+| [CocoonMate](cocoonmate/) | Pregnancy calendar, tracking and scoped access; reusable Flutter module | Partial implementation; postpartum and infant care are future scope |
+| [FitMate](lifemate/) | Reserved shell entry for a coaching product | Concept, not an available feature |
+| [Command Center](https://github.com/Hamrez95/lifemate-admin) | Staff routes for users, commerce and operations over the Admin API | Partial implementation; no public staff access |
 
-## Architecture
+## Pick a repository
 
-```mermaid
-flowchart TD
-    Mobile["Flutter apps and shell"] -->|"Supabase Auth session"| Care["Healthcare Edge API"]
-    Admin["Command Center (Next.js)"] -->|"Auth session and MFA"| Staff["Admin Edge API"]
-    Care -->|"Scoped healthcare operations"| DB["PostgreSQL"]
-    Staff -->|"Least-privilege staff role"| DB
-```
+| Repository | What you will find | First step |
+| --- | --- | --- |
+| **LifeMate Core** (this repo) | Flutter apps, shared packages, Deno APIs, PostgreSQL migrations and .NET reference code | [Source map and test paths](docs/development/STACK.md) |
+| [LifeMate Command Center](https://github.com/Hamrez95/lifemate-admin) | Next.js staff frontend, UI contracts and synthetic browser tests | [Admin setup](https://github.com/Hamrez95/lifemate-admin#readme) |
+| [LifeMate website](https://github.com/Hamrez95/lifemate-web) | Bilingual static project website; no Supabase, SMS or login | [Website setup](https://github.com/Hamrez95/lifemate-web#readme) |
 
-- [Mobile apps and shell](lifemate/) compose [WellMate](wellmate/), [CareMate](caremate/) and [CocoonMate](cocoonmate/), with shared [client, UI and offline packages](packages/).
-- [Supabase Edge Functions](supabase/functions/) provide separate Deno/TypeScript healthcare and administrative entry points. [PostgreSQL migrations](supabase/migrations/) own the forward business schema. [Auth and Storage infrastructure SQL](supabase/infrastructure/) is separate.
-- [ASP.NET Core](backend-dotnet/) is a domain/reference backend with tests and historical EF migrations. [Dart/Shelf](backend/) is a deprecated demo backend.
-- [Account and Person](docs/architecture/identity-person-model.md) distinguish an authenticated principal from the person whose information is processed. Relationships, consent, data scopes, subscription entitlements and administrative capabilities have distinct boundaries.
+## Start locally
 
-## Explore and run locally
-
-Start with the [repository architecture](docs/architecture/ecosystem-data-model.md), then pick a module. For a credential-free visual tour, the [public website source](https://github.com/Hamrez95/lifemate-web) builds locally. The historical Android prerelease is retained for engineering reference; its APKs and compiled ZIP are no longer distributed there.
-
-Use a disposable local environment and synthetic records. Keep live URLs, users, signing material and provider credentials out of development and testing. Networked app startup and sign-in depend on separately configured local services.
-
-| Component | Starting point |
+| I want to… | Start here |
 | --- | --- |
-| Flutter 3.44.0 | From `wellmate/`, `caremate/`, `cocoonmate/` or `lifemate/`, start with `flutter pub get`, `flutter analyze` and `flutter test`. Use the [Flutter workflow](.github/workflows/flutter.yml) for the corresponding setup. |
-| Deno 2.9.4 | From either `supabase/functions/lifemate-api/` or `supabase/functions/lifemate-admin-api/`, run `deno task check` and `deno task test`. Database-backed integration tests need an isolated instance. |
-| PostgreSQL 17 | Follow the [schema workflow](.github/workflows/schema.yml) to apply the forward migration chain to a fresh disposable database and run contract checks. Review the [database portability notes](docs/architecture/POSTGRES_PORTABILITY.md) before configuring Auth or Storage. |
-| .NET 10 SDK | Run `dotnet restore backend-dotnet/LifeMate.sln`, then build and test using the [.NET workflow](.github/workflows/backend-dotnet.yml). |
-| Command Center | See the [admin repository](https://github.com/Hamrez95/lifemate-admin) for local frontend configuration and test commands. |
+| Read how the system fits together | [Architecture and data boundaries](docs/README.md#architecture-and-data) |
+| Change a Flutter feature | Use **Flutter 3.44.0**. From the target app, run `flutter pub get`, `flutter analyze` and `flutter test`. See [the app checks](.github/workflows/flutter.yml) or [shell checks](.github/workflows/lifemate-shell.yml). |
+| Change an Edge API | Use **Deno 2.9.4**. In the relevant function folder, start with `deno task check` and `deno task test`. Keep database-backed tests isolated. |
+| Review schema or test a migration | Use disposable **PostgreSQL 17**; CI uses **17.6** for schema verification. Follow the [database setup guide](docs/development/FORK_DATABASE_SETUP.md). |
+| Work on the .NET reference | Use the **.NET 10** SDK and the [reference backend checks](.github/workflows/backend-dotnet.yml). It is not the current mobile API. |
 
-A complete one-command local deployment, device acceptance and public end-to-end demo are unverified. Review privacy and migrations before enabling uploads, provider integrations, or caregiver sharing. Separate an architectural or UX proposal from claims about clinical outcomes or compliance.
+The [full stack reference](docs/development/STACK.md) lists version sources, packages and verification paths. Work with synthetic records. End-to-end sign-in or real SMS requires isolated services that you configure yourself; neither is needed for routine contributions. Passing a local check is not evidence that a feature is deployed.
 
-## Collaborate
+## Make a first contribution
 
-Start at the [public collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260). For code contributions, fork the appropriate repository, use the [isolated database setup](docs/development/FORK_DATABASE_SETUP.md) when needed, and submit a focused pull request upstream. For product, healthcare, or business collaboration, use the discussion path in [the contribution guide](CONTRIBUTING.md).
+1. Pick a small, testable improvement: clearer setup instructions, a focused UI fix, or a regression test with synthetic fixtures.
+2. Check the [collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260) and existing issues. Discuss a larger or cross-repository change first.
+3. Fork the relevant repo, branch from `main`, and open a focused PR with the checks you ran and anything you could not verify.
 
-AI agents and new contributors should start with the [project handoff](AI_HANDOFF.md), then read [how to contribute](CONTRIBUTING.md), [engineering rules](AGENTS.md) and [security reporting](SECURITY.md). Near-term priorities include validating isolated onboarding, reviewing consent and data boundaries with healthcare experts, and documenting testable slices for new contributors. Proposed product areas and investment conversations are exploratory.
-
-[Project origin and credits](CONTRIBUTORS.md) · [Command Center](https://github.com/Hamrez95/lifemate-admin) · [Public website source](https://github.com/Hamrez95/lifemate-web)
-
-No project-wide open-source license is identified at this revision. Discussions and technical review are welcome. Contact the maintainer separately about reuse, redistribution, commercial use, or use of the LifeMate brand and visual assets.
+AI agents should begin at [AI_HANDOFF.md](AI_HANDOFF.md) and follow [AGENTS.md](AGENTS.md). Use [SECURITY.md](SECURITY.md) for private security or privacy reporting. See [project origin and credits](CONTRIBUTORS.md) and the [contribution guide](CONTRIBUTING.md) for reuse and attribution; no project-wide open-source license is identified here.
