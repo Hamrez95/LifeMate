@@ -15,13 +15,13 @@ void main() {
       addTearDown(client.close);
 
       LifeMateProfileRefresh.cacheProfile(client, {
-        'displayName': 'Hamidreza',
+        'displayName': 'Demo User',
         'avatarKey': 'person_blue',
-        'profilePhotoUrl': 'https://storage.test/hamidreza.jpg',
+        'profilePhotoUrl': 'https://storage.test/demo-user.jpg',
       });
       expect(
         LifeMateProfileRefresh.peek(client)?['profilePhotoUrl'],
-        'https://storage.test/hamidreza.jpg',
+        'https://storage.test/demo-user.jpg',
       );
 
       final revisionBefore = LifeMateProfileRefresh.revision.value;

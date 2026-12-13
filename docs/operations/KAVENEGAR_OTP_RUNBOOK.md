@@ -86,7 +86,16 @@ function accepts multiple values separated with `|`, for example:
 Do not place real values in shell history, screenshots, issue comments, CI logs
 or repository files.
 
-## Activation checklist (after the SMS panel is purchased)
+## Check the adapter without an account
+
+From `supabase/functions/lifemate-kavenegar-sms-hook/`, run `deno task check` and
+`deno task test`. The tests use synthetic requests and mocked delivery; they do
+not contact Supabase or the SMS provider. No credentials or real phone are
+required. Do not copy upstream settings. Fork contributors use their own
+project, provider account, template and webhook secret if they choose to test
+live delivery.
+
+## Activation checklist (optional; your own non-production project)
 
 1. Create/activate the Kavenegar account and obtain the API key.
 2. Ensure the Kavenegar verification/advanced service required by `verify/lookup`

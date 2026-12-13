@@ -1,5 +1,7 @@
 # LifeMate Repository Instructions
 
+Read [AI_HANDOFF.md](AI_HANDOFF.md) for task routing and [independent setup](docs/development/FORK_DATABASE_SETUP.md) before configuring any service.
+
 ## Repository structure
 - `wellmate/`: Flutter patient/self-health app.
 - `caremate/`: Flutter caregiver/family app.

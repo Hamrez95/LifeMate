@@ -10,6 +10,14 @@ This file is the entry point for coding agents and new contributors. Treat the c
 4. For a cross-cutting change, inspect the relevant workflow and contracts before implementation. Use the repository's focused test commands and report exactly what ran.
 5. Re-read the exact diff, check for sensitive data, and summarize changed files, behavior, validation and unresolved risks in the PR.
 
+## Where to start for a task
+
+- **Mobile behavior:** find the feature in the relevant Flutter app, then locate the shared client contract and targeted tests. Do not configure cloud services for UI-only work.
+- **Healthcare or staff API:** start at the function entrypoint and its `deno.json`. Check the closest authorization, contract and integration tests before changing behavior. Treat the two APIs as separate trust boundaries.
+- **Schema:** start at the [fork database guide](docs/development/FORK_DATABASE_SETUP.md) and [schema workflow](.github/workflows/schema.yml); never use a real dump.
+- **Phone OTP:** read the [delivery runbook](docs/operations/KAVENEGAR_OTP_RUNBOOK.md) and run the offline adapter tests. Keep real SMS disabled by default.
+- **Docs, website, or Command Center front end:** start with the target repository's `README.md` and `AGENTS.md`. Describe what can be verified without credentials before asking for anything else.
+
 ## Repository map
 
 | Area | Purpose and ownership |
