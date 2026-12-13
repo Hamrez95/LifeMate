@@ -37,6 +37,15 @@ Deno.test({
     const checkInRequestId = crypto.randomUUID();
     const symptomRequestId = crypto.randomUUID();
     const moodRequestId = crypto.randomUUID();
+    // The API only accepts observations within its rolling freshness window.
+    const dayMs = 24 * 60 * 60 * 1000;
+    const observationDay = new Date(Date.now() - 2 * dayMs);
+    observationDay.setUTCHours(10, 0, 0, 0);
+    const isoDay = (value: Date) => value.toISOString().slice(0, 10);
+    const localDate = isoDay(observationDay);
+    const lmpDate = isoDay(new Date(observationDay.getTime() - 49 * dayMs));
+    const atMinutes = (minutes: number) =>
+      new Date(observationDay.getTime() + minutes * 60_000).toISOString();
     const pregnancyHandler = createPregnancyRouteHandler(databaseUrl);
     const captureHandler = createPregnancyCaptureRouteHandler(databaseUrl);
 
@@ -70,7 +79,7 @@ Deno.test({
 
       const pregnancyResponse = await pregnancyHandler({
         request: new Request(
-          "https://lifemate.test/api/v1/cocoon/pregnancy/episodes?asOfDate=2026-09-19",
+          `https://lifemate.test/api/v1/cocoon/pregnancy/episodes?asOfDate=${localDate}`,
           {
             method: "POST",
             headers: {
@@ -80,7 +89,7 @@ Deno.test({
             body: JSON.stringify({
               status: "active",
               method: "lmp",
-              lmpDate: "2026-08-01",
+              lmpDate,
             }),
           },
         ),
@@ -95,8 +104,8 @@ Deno.test({
         appUserId,
         body: {
           clientRequestId: checkInRequestId,
-          observedAtUtc: "2026-09-19T10:00:00.000Z",
-          localDate: "2026-09-19",
+          observedAtUtc: atMinutes(0),
+          localDate,
           timeZone: "Asia/Tehran",
           feeling: "comfortable",
           energy: "steady",
@@ -111,8 +120,8 @@ Deno.test({
             appUserId,
             body: {
               clientRequestId: checkInRequestId,
-              observedAtUtc: "2026-09-19T10:00:00.000Z",
-              localDate: "2026-09-19",
+              observedAtUtc: atMinutes(0),
+              localDate,
               timeZone: "Asia/Tehran",
               feeling: "comfortable",
               energy: "high",
@@ -129,8 +138,8 @@ Deno.test({
         appUserId,
         body: {
           clientRequestId: symptomRequestId,
-          observedAtUtc: "2026-09-19T10:15:00.000Z",
-          localDate: "2026-09-19",
+          observedAtUtc: atMinutes(15),
+          localDate,
           timeZone: "Asia/Tehran",
           symptomCode: "test.symptom",
           catalogVersion: symptomCatalogVersion,
@@ -147,8 +156,8 @@ Deno.test({
             appUserId,
             body: {
               clientRequestId: symptomRequestId,
-              observedAtUtc: "2026-09-19T10:15:00.000Z",
-              localDate: "2026-09-19",
+              observedAtUtc: atMinutes(15),
+              localDate,
               timeZone: "Asia/Tehran",
               symptomCode: "test.symptom",
               catalogVersion: symptomCatalogVersion,
@@ -167,8 +176,8 @@ Deno.test({
         appUserId,
         body: {
           clientRequestId: moodRequestId,
-          observedAtUtc: "2026-09-19T10:30:00.000Z",
-          localDate: "2026-09-19",
+          observedAtUtc: atMinutes(30),
+          localDate,
           timeZone: "Asia/Tehran",
           moodCode: "good",
         },
@@ -182,8 +191,8 @@ Deno.test({
             appUserId,
             body: {
               clientRequestId: moodRequestId,
-              observedAtUtc: "2026-09-19T10:31:00.000Z",
-              localDate: "2026-09-19",
+              observedAtUtc: atMinutes(31),
+              localDate,
               timeZone: "Asia/Tehran",
               moodCode: "good",
             },
