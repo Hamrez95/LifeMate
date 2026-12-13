@@ -66,7 +66,7 @@ void main() {
         body = jsonDecode(request.body) as Map<String, dynamic>;
         return http.Response(
           jsonEncode({
-            'inviterDisplayName': 'Hamidreza',
+            'inviterDisplayName': 'Demo User',
             'relationshipType': 'family',
           }),
           200,
@@ -76,7 +76,7 @@ void main() {
 
     final preview = await api.preview(token: '1234567890');
     expect(body, {'token': '1234567890', 'previewOnly': true});
-    expect(preview['inviterDisplayName'], 'Hamidreza');
+    expect(preview['inviterDisplayName'], 'Demo User');
     expect(body.containsKey('confirmConsent'), false);
     api.close();
   });

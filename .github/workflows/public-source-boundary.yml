@@ -36,7 +36,9 @@ jobs:
                   return not name.endswith(('.example', '.sample', '.template'))
               if name == '.dev.vars' or name.startswith('.dev.vars.'):
                   return not name.endswith('.example')
-              if name in {'key.properties', 'lifemate.local.json'}:
+              if name in {'key.properties', 'lifemate.local.json', '.flutter-plugins-dependencies'}:
+                  return True
+              if '.dart_tool' in parts or parts == ('backend', 'db.json'):
                   return True
               if name.endswith(('.key', '.jks', '.keystore', '.p12', '.pfx', '.apk', '.aab', '.ipa')):
                   return True
@@ -47,11 +49,14 @@ jobs:
           for candidate in ('app/.env', '.env.production', 'x/.dev.vars.local',
                             'android/key.properties', 'app/signing.p12',
                             'supabase/.temp/project-ref', 'supabase/.branches/current',
-                            'releases/app.apk', 'app.AAB', 'tools/lifemate.local.json'):
+                            'releases/app.apk', 'app.AAB', 'tools/lifemate.local.json',
+                            'backend/db.json', 'backend/.dart_tool/package_config.json',
+                            'backend/.flutter-plugins-dependencies'):
               assert forbidden(candidate)
           for candidate in ('.env.example', 'app/.env.test.example',
                             '.env.sample', '.dev.vars.example', 'supabase/config.toml',
-                            'supabase/migrations/20260101000000_init.sql', 'docs/README.md'):
+                            'supabase/migrations/20260101000000_init.sql', 'docs/README.md',
+                            'backend/lib/services/default_db_data.dart'):
               assert not forbidden(candidate)
 
           with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as event_file:

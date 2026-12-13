@@ -23,7 +23,7 @@ void main() {
           await Future<void>.delayed(const Duration(milliseconds: 20));
           return http.Response(
             jsonEncode({
-              'displayName': 'Hamidreza',
+              'displayName': 'Demo User',
               'avatarKey': 'person_blue',
               'profilePhotoUrl': 'https://storage.test/signed-photo',
               'version': requests,

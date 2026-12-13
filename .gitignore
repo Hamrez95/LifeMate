@@ -58,3 +58,6 @@ Thumbs.db
 **/lifemate.local.json
 **/supabase/.temp/
 **/supabase/.branches/
+
+# Local state for the retired Shelf demo
+/backend/db.json

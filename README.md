@@ -2,7 +2,7 @@
 
 LifeMate explores how individuals can keep track of their care and how families can help with explicit, revocable permission. Medication, treatment plans and appointments often live in separate tools. Sharing them with someone who helps can expose more information than the person intended.
 
-**LifeMate is paused, not forgotten.** Hamidreza Pakpour started LifeMate in summer 2025 and led its development. The public Git history available here begins in February 2026. A broader product scope, limited time and resources, and the absence of a dedicated team paused development. The work is available for technical review and conversations about responsible collaboration. It has no verified production readiness or clinical outcome claims.
+**LifeMate is paused, not forgotten.** The project started in summer 2025. The public Git history available here begins in February 2026. A broader product scope, limited time and resources, and the absence of a dedicated team paused development. The work is available for technical review and conversations about responsible collaboration. It has no verified production readiness or clinical outcome claims.
 
 ## What is in this repository
 
@@ -48,7 +48,7 @@ A complete one-command local deployment, device acceptance and public end-to-end
 
 ## Collaborate
 
-Start at the [public collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260). For code contributions, fork the appropriate repository, use the [isolated database setup](docs/development/FORK_DATABASE_SETUP.md) when needed, and submit a focused pull request upstream. For product, healthcare, or business collaboration, use the discussion path in [the contribution guide](CONTRIBUTING.md). Maintainer: [Hamidreza Pakpour (@Hamrez95)](https://github.com/Hamrez95).
+Start at the [public collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260). For code contributions, fork the appropriate repository, use the [isolated database setup](docs/development/FORK_DATABASE_SETUP.md) when needed, and submit a focused pull request upstream. For product, healthcare, or business collaboration, use the discussion path in [the contribution guide](CONTRIBUTING.md).
 
 AI agents and new contributors should start with the [project handoff](AI_HANDOFF.md), then read [how to contribute](CONTRIBUTING.md), [engineering rules](AGENTS.md) and [security reporting](SECURITY.md). Near-term priorities include validating isolated onboarding, reviewing consent and data boundaries with healthcare experts, and documenting testable slices for new contributors. Proposed product areas and investment conversations are exploratory.
 
