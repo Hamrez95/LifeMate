@@ -1,4 +1,6 @@
-# Next pull request
+# Historical PR plan: care relationships
+
+> **Archived plan.** This file records an early care-relationships proposal. It is not the next task on the current roadmap. For new work, use the [contribution guide](../../CONTRIBUTING.md) and [collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260).
 
 ## v0.2 — Care relationships
 

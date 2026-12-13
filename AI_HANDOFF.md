@@ -5,7 +5,7 @@ This file is the entry point for coding agents and new contributors. Treat the c
 ## First steps
 
 1. Read [`AGENTS.md`](AGENTS.md) and [`SECURITY.md`](SECURITY.md).
-2. Read [`README.md`](README.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`docs/architecture/ecosystem-data-model.md`](docs/architecture/ecosystem-data-model.md).
+2. Read [the project overview](README.md), [documentation index](docs/README.md) and [stack and source map](docs/development/STACK.md). Follow [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a change.
 3. Check the target issue, current branch and working tree. Search recent commits and open PRs for the same work before editing.
 4. For a cross-cutting change, inspect the relevant workflow and contracts before implementation. Use the repository's focused test commands and report exactly what ran.
 5. Re-read the exact diff, check for sensitive data, and summarize changed files, behavior, validation and unresolved risks in the PR.
