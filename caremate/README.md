@@ -1,16 +1,22 @@
-# caremate
+# CareMate
 
-A new Flutter project.
+CareMate is LifeMate's Flutter app for a person helping someone else. The source covers caregiver invitations, relationships, recipient-scoped summaries, reminders and care calendar views. Caregiver status is not permission to see an entire health record: the verified relationship and the current consent scope govern which views can be shown.
 
-## Getting Started
+| Look here | For |
+| --- | --- |
+| [`lib/screens/`](lib/screens/) | Caregiver experience, pairing, calendar, and companion views |
+| [`lib/providers/`](lib/providers/) and [`lib/services/`](lib/services/) | State, alerts and API/device integration |
+| [`test/`](test/) | Person-scoped summaries, localization, accessibility and privacy contracts |
+| [Shared client](../packages/lifemate_client/) and [consent model](../docs/privacy/consent-model.md) | Typed API and sharing boundaries |
 
-This project is a starting point for a Flutter application.
+From this directory, with Flutter **3.44.0** as in [mobile CI](../.github/workflows/flutter.yml):
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter analyze
+flutter test
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Use synthetic recipients and [your own test backend](../docs/development/FORK_DATABASE_SETUP.md) for connected work. When changing a shared view, verify that out-of-scope or revoked access stays denied. Do not copy patient-only fields into a caregiver summary. A green local check does not verify public deployment or real SMS.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+[Project overview](../README.md) · [Contributing](../CONTRIBUTING.md)

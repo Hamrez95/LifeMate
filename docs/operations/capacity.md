@@ -1,5 +1,7 @@
 # LifeMate capacity and overload contract
 
+> **Planning and historical reference.** This document preserves sizing assumptions from the closed-beta plan; it is not evidence of present hosting or release capacity. See the [current stack reference](../development/STACK.md).
+
 Status: executable harness implemented; protected staging evidence still required for Issue #133 / Epic #132.
 
 ## Current runtime boundary

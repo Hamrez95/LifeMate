@@ -1,5 +1,7 @@
 # LifeMate closed-beta operations runbook
 
+> **Historical closed-beta runbook.** Deployment assumptions and EF-era schema references describe an earlier environment. Use [the current Supabase boundary](../development/SUPABASE_BASELINE.md) for development. Do not execute this runbook to verify a fork.
+
 ## Deployment boundary
 
 - Supabase provides Auth, the reviewed `lifemate-api` Edge runtime and PostgreSQL.

@@ -1,9 +1,14 @@
 # CocoonMate standalone host
 
-This Flutter application is a thin standalone host for the reusable CocoonMate module in `packages/cocoonmate_module`.
+This Flutter app hosts the reusable [CocoonMate module](../packages/cocoonmate_module/) on its own. It uses the shared LifeMate client and does not own another account, patient profile or database. The source covers parts of pregnancy tracking; it does not establish a released, clinically validated product or complete postpartum and infant care.
 
-## Local development
+| Look here | For |
+| --- | --- |
+| [`lib/app/`](lib/app/) | Standalone app shell and integration |
+| [`test/`](test/) | Host-level tests |
+| [Module source](../packages/cocoonmate_module/) and [Healthcare API](../supabase/functions/lifemate-api/) | Pregnancy UI, routes and data contracts |
+| [Domain boundaries](../docs/architecture/cocoonmate-domain-boundaries.md) and [authorization](../docs/architecture/cocoonmate-pregnancy-authorization.md) | Ownership, data scopes and privacy expectations |
 
-From this directory, run `flutter pub get`, then `flutter test`. Android platform files are committed for local development; machine-specific SDK settings such as `android/local.properties` remain local.
+From here with Flutter **3.44.0**, run `flutter pub get` and `flutter test`. Use the [module and host checks](../.github/workflows/cocoon-module-host.yml) for broader verification. Keep machine-specific Android configuration local and use synthetic records. Do not attach real medical images, clinical recommendations or test account details to a PR.
 
-The host uses the shared LifeMate API client and does not own a separate authentication or profile store.
+[Project overview](../README.md) · [Contributing](../CONTRIBUTING.md)

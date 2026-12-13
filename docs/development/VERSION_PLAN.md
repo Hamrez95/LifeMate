@@ -1,5 +1,7 @@
 # LifeMate version plan
 
+> **Historical milestone plan.** Status labels reflect the original plan, not current product availability or the active backlog. See the [project overview](../../README.md) for current scope.
+
 ## v0.1 — Foundation
 Status: complete
 

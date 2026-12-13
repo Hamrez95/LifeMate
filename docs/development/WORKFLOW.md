@@ -1,14 +1,9 @@
-# Development workflow
+# Contributor development workflow
 
-1. Pick one versioned issue from the launch roadmap.
-2. Create one focused feature branch.
-3. Write acceptance criteria, abuse cases, UX states, and rollback notes before implementation.
-4. Implement domain/data/API first where required.
-5. Add unit and PostgreSQL integration tests, especially cross-user isolation.
-6. Run the relevant CI workflow.
-7. Review the change through product, architecture/security, UI/UX, visual, accessibility, reliability, privacy, and real-user-test critic gates.
-8. Merge only when required checks are green and no P0 issue remains.
-9. Apply verified migrations to Supabase after merge.
-10. Validate on real Android devices before promoting a release.
+1. Read the [project overview](../../README.md), choose the owning repository and check existing issues before starting.
+2. Fork and branch from current `main`. Keep documentation and code changes focused. Major or cross-repository changes should be discussed in the [collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260) first.
+3. Pick the narrowest checks from the [stack and source map](STACK.md). Use synthetic data and follow the [independent setup](FORK_DATABASE_SETUP.md) only if the change requires a database or hosted sign-in.
+4. For behavior changes, describe acceptance criteria and failure cases. Add focused tests, including access denial or post-revocation where relevant.
+5. Open a PR with scope, evidence and verification gaps. This applies to documentation too. A maintainer can merge when required checks and review are clear.
 
-Documentation-only commits may land directly on `main`; production code changes require a pull request and green CI.
+A contributor PR does not imply a release. Do not apply a migration or deploy a function against a live project as a post-merge step. Follow [CONTRIBUTING.md](../../CONTRIBUTING.md) and [SECURITY.md](../../SECURITY.md) for boundaries and private reporting.

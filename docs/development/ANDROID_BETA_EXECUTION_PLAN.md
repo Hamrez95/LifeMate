@@ -1,5 +1,7 @@
 # Android beta execution plan
 
+> **Historical Android plan.** This path describes an earlier beta iteration. Do not use it to configure the current API or infer that a release is planned. See the [current source map](STACK.md).
+
 ## Remaining delivery path
 
 ### v0.4 — adherence engine
