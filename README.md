@@ -4,7 +4,7 @@
 
 A person managing a treatment plan and a relative helping from afar need different views of the same situation. The person needs a schedule and a way to record what happened. The relative needs only enough information to help. LifeMate explores how to give them both, without turning caregiver access into a copy of the person's health record.
 
-[معرفی فارسی](docs/README.fa.md) · [Project guide](docs/README.md) · [Contribute](CONTRIBUTING.md) · [Agent handoff](AI_HANDOFF.md)
+[معرفی فارسی](docs/README.fa.md) · [Project guide](docs/README.md) · [Start contributing](https://github.com/Hamrez95/LifeMate/issues/1260) · [Agent handoff](AI_HANDOFF.md)
 
 ![LifeMate project map: mobile and healthcare APIs in Core, staff web client in Command Center, and a separate bilingual public website](docs/design/lifemate-project-map.svg)
 
@@ -15,6 +15,8 @@ A person managing a treatment plan and a relative helping from afar need differe
 - **Care across two perspectives.** WellMate is the person's workspace. CareMate is for the person helping, with explicitly granted access. The source models invitation, consent and revocation as separate actions, not just screens.
 - **Useful when connectivity is unreliable.** The shared mobile libraries separate bounded offline data, reminders and queued writes from the canonical server state. Read the [offline design](docs/architecture/offline-first-local-health-store.md) and [mutation outbox](docs/architecture/offline-first-mutation-outbox.md) before extending it.
 - **Care and operations are separate.** A healthcare API serves the mobile apps. The staff frontend uses a separate Admin API with its own roles and checks. The public website uses neither API.
+
+If this way of helping families resonates with you, **Star LifeMate on GitHub** to save it for later and show your support. No contribution is expected.
 
 ## What you can explore today
 
