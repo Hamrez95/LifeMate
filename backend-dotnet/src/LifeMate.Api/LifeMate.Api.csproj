@@ -7,6 +7,8 @@
     <ProjectReference Include="..\LifeMate.Infrastructure\LifeMate.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Keep the transitive IdentityModel dependency on the patched .NET 10 line (GHSA-jhxf-6qff-p2jg). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.10" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4">
