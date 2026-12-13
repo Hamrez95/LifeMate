@@ -32,7 +32,7 @@ flowchart TD
 
 ## Explore and run locally
 
-Start with the [repository architecture](docs/architecture/ecosystem-data-model.md), then pick a module. For a credential-free visual tour, the [public website source](https://github.com/Hamrez95/lifemate-web) builds locally. The historical Android prerelease is an internal artifact and is outside the public demo path pending artifact and runtime review.
+Start with the [repository architecture](docs/architecture/ecosystem-data-model.md), then pick a module. For a credential-free visual tour, the [public website source](https://github.com/Hamrez95/lifemate-web) builds locally. The historical Android prerelease is retained for engineering reference; its APKs and compiled ZIP are no longer distributed there.
 
 Use a disposable local environment and synthetic records. Keep live URLs, users, signing material and provider credentials out of development and testing. Networked app startup and sign-in depend on separately configured local services.
 
@@ -47,6 +47,8 @@ Use a disposable local environment and synthetic records. Keep live URLs, users,
 A complete one-command local deployment, device acceptance and public end-to-end demo are unverified. Review privacy and migrations before enabling uploads, provider integrations, or caregiver sharing. Separate an architectural or UX proposal from claims about clinical outcomes or compliance.
 
 ## Collaborate
+
+Start at the [public collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260). For code contributions, fork the appropriate repository, use the [isolated database setup](docs/development/FORK_DATABASE_SETUP.md) when needed, and submit a focused pull request upstream. For product, healthcare, or business collaboration, use the discussion path in [the contribution guide](CONTRIBUTING.md). Maintainer: [Hamidreza Pakpour (@Hamrez95)](https://github.com/Hamrez95).
 
 AI agents and new contributors should start with the [project handoff](AI_HANDOFF.md), then read [how to contribute](CONTRIBUTING.md), [engineering rules](AGENTS.md) and [security reporting](SECURITY.md). Near-term priorities include validating isolated onboarding, reviewing consent and data boundaries with healthcare experts, and documenting testable slices for new contributors. Proposed product areas and investment conversations are exploratory.
 

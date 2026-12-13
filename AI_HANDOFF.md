@@ -45,7 +45,7 @@ For files that define contracts, authorization or migrations, add or update focu
 
 ## Collaboration workflow
 
-Work from an up-to-date `main` branch on a focused branch. Confirm the issue and dependencies, keep the patch scoped, and open a PR with a plain-language purpose, risk notes and validation evidence. Do not force-push shared history. Do not merge while required CI or review feedback is unresolved. Do not close an issue until its acceptance criteria are met.
+For external work, direct contributors to the [public collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260) and have them fork the relevant public repository. Work from an up-to-date `main` on a focused branch in the fork, using the [independent setup guide](docs/development/FORK_DATABASE_SETUP.md) if needed. Open the PR against upstream; a fork is not a request for access to the maintainer’s infrastructure. Confirm the issue and dependencies, keep the patch scoped, and open a PR with a plain-language purpose, risk notes and validation evidence. Do not force-push shared history. Do not merge while required CI or review feedback is unresolved. Do not close an issue until its acceptance criteria are met.
 
 For sensitive findings, follow [`SECURITY.md`](SECURITY.md) and do not create a public issue with exploit details. License and reuse permissions are not granted by the presence of source code. Ask the maintainer about reuse, redistribution, commercial use and brand assets.
 

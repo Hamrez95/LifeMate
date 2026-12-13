@@ -29,4 +29,6 @@ For a fresh, isolated PostgreSQL 17 verification environment, use the [schema wo
 
 Keep Supabase project URLs and credentials in your own environment. The example local mobile configuration uses loopback. Staff and mobile clients use their own configured public URL and publishable key. Provider-specific Auth, Edge Functions, Storage and the worker scheduler are separate runtime setup. Review files in [infrastructure](../../supabase/infrastructure/) individually before applying them. The background worker schedule requires an explicit `lifemate.worker_url` session setting that identifies your own approved worker endpoint.
 
+A database-only or source-only review does not need a configured SMS provider. If you choose to exercise phone sign-in, use your own Supabase Auth project, your own delivery account and the [Kavenegar OTP runbook](../operations/KAVENEGAR_OTP_RUNBOOK.md). Do not use the maintainer’s hook URL, provider key, template or credits. Hosted Auth, Storage, SMS delivery and rate limits require separate environment-specific validation; passing the SQL checks does not cover them.
+
 The checkout includes code and schema. Use the repository documentation and static website for product review. Historical builds are outside the supported onboarding path.
